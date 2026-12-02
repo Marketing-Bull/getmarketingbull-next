@@ -17,7 +17,7 @@ const TEAM = [
     name: 'Alexander M. Babenchuk',
     role: 'Founder · Strategy, client relationships, copy',
     photo: '/alex.webp',
-    bio: 'Alex has spent more than a decade building growth systems for personal injury firms and medical practices, from a referral brand launched into the New York market with billboards, radio, and a call center, to single-location clinics that needed a front door. He runs every engagement personally.',
+    bio: 'Alex has spent more than a decade building growth systems for personal injury firms and medical practices, including a New York surgical center that opened with its brand, booking site and listings already live, and single-location clinics that needed a front door. He runs every engagement personally.',
   },
   {
     name: 'Oleg M. Babenchuk',

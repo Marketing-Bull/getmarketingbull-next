@@ -51,25 +51,6 @@ export const AUDITED = '2026-10-21';
 
 export const PORTFOLIO: PortfolioSite[] = [
   {
-    slug: '1-800-hurt-511',
-    name: '1-800-HURT-511',
-    url: 'https://hurt511.com/',
-    domain: 'hurt511.com',
-    category: 'Law',
-    location: 'New York City',
-    launched: '2021',
-    what: 'A personal injury referral brand for all five NYC boroughs.',
-    facts: [
-      { label: 'Local', text: '547 pages, including 164 NYPD precinct pages.' },
-      { label: 'Found', text: 'English, Spanish and Russian editions.' },
-      { label: 'Converts', text: 'One call to action, feeding a dedicated call center.' },
-    ],
-    stack: 'WordPress (WPML) on Cloudflare · 547 pages',
-    image: '/work/hurt511.webp',
-    caseStudy: '1-800-hurt-511',
-    featured: true,
-  },
-  {
     slug: 'hbotq',
     name: 'HBOTQ · Queens Hyperbaric',
     url: 'https://www.hbotq.com/',
@@ -123,25 +104,6 @@ export const PORTFOLIO: PortfolioSite[] = [
     ],
     stack: 'WordPress (Elementor) on Cloudflare · 366 pages',
     image: '/work/jamesbrownlaw.webp',
-  },
-  {
-    slug: 'i-95-accidents',
-    name: 'I-95 Accidents',
-    url: 'https://i-95accidents.com/',
-    domain: 'i-95accidents.com',
-    category: 'Law',
-    location: 'Florida to Maine',
-    launched: '2026',
-    audited: '2026-10-24',
-    what: 'Live crash reports along all of I-95, refreshed every 15 minutes.',
-    facts: [
-      { label: 'Local', text: 'A page per state, per town and per crash.' },
-      { label: 'Speed', text: 'About 49 KB of HTML, with no images to wait for.' },
-      { label: 'Owned', text: 'Code and data pipeline in the client’s repository.' },
-    ],
-    stack: 'Static site on Cloudflare · 216 pages, auto-updating',
-    image: '/work/i-95accidents.webp',
-    caseStudy: 'i-95-accidents',
   },
   {
     slug: 'claims-match',

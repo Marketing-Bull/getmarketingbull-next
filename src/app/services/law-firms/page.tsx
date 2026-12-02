@@ -41,8 +41,8 @@ export default function LawFirmsPage() {
         { q: 'What size firm is this for?', a: 'Firms already spending on lead generation who suspect they are not converting it, typically with two to fifteen attorneys. Solo practitioners get the most out of the website and the audit; larger firms tend to start with the content engine.' },
         { q: 'Will you run our Google Ads?', a: 'Yes. That is our Lead Generation engagement. We build and manage your Google Ads (and Meta, where your market responds to it) end to end, along with the landing pages the ads send people to and call tracking that ties each phone lead to the campaign and keyword behind it. Ad copy is reviewed against Florida Bar advertising rules. It runs monthly with a 3-month minimum, and your ad spend is paid directly to Google and Meta, never through us, in accounts that stay in your name. The full scope is on the Lead Generation page.' },
       ]}
-      caseStudySlugs={['1-800-hurt-511']}
-      testimonialNames={['Todd D. Muhlstock, Esq.', 'Isak Yuhan', 'Laura Cole, Esq.']}
+      caseStudySlugs={[]}
+      testimonialNames={['Todd D. Muhlstock, Esq.', 'Laura Cole, Esq.']}
     />
   );
 }

@@ -39,8 +39,7 @@ const STEPS = [
  * the facts under it are the case study's own `proof` lines, so they stay in step with the data.
  */
 const BUILT_BY_PEOPLE = [
-  { slug: 'i-95-accidents', gap: 'A builder makes the pages you describe. This site makes its own, from live data.', proof: [0, 1] },
-  { slug: '1-800-hurt-511', gap: 'A builder stops at the form. This one is wired to a CRM and an intake call center.', proof: [1, 3] },
+  { slug: 'claims-match', gap: 'A builder starts from a blank page. This rebuild kept every URL search engines already knew.', proof: [0, 2] },
   { slug: 'metropolitan-orthopedics', gap: 'A builder adds a contact page. This one books the consultation.', proof: [1, 0] },
 ].flatMap((b) => {
   const c = getCaseStudy(b.slug);

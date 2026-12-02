@@ -27,13 +27,14 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: '/the-ultimate-guide-to-dermatology-marketing-10-creative-ideas-to-boost-your-practice', destination: '/blog/dermatology-practice-marketing' },
 
   // Case studies with real published content get their own page; everything else → index
-  { source: '/case_studies/1-800-hurt-511', destination: '/case-studies/1-800-hurt-511' },
   { source: '/case_studies/queens-hyperbaric', destination: '/case-studies/queens-hyperbaric' },
   { source: '/case_studies/metropolitan-orthopedics', destination: '/case-studies/metropolitan-orthopedics' },
   { source: '/case_studies/:slug', destination: '/case-studies' },
 
   // Case study pages we removed
   { source: '/case-studies/linder-diaz-law', destination: '/case-studies' },
+  { source: '/case-studies/1-800-hurt-511', destination: '/case-studies' },
+  { source: '/case-studies/i-95-accidents', destination: '/case-studies' },
 ];
 
 /**
@@ -77,8 +78,9 @@ const CSP = [
   ['img-src', "'self'", 'data:', 'blob:', ...GOOGLE_ANALYTICS, ...GOOGLE_REGIONAL, ...toolbar('https://vercel.com')],
   ['font-src', "'self'", 'data:', ...toolbar('https://assets.vercel.com')],
   ['connect-src', "'self'", ...GOOGLE_ANALYTICS, 'https://challenges.cloudflare.com', 'https://va.vercel-scripts.com', AHREFS, ...toolbar('wss://ws-us3.pusher.com')],
-  // Contact page map, Turnstile, and GTM's <noscript> iframe if a container is ever set.
-  ['frame-src', 'https://maps.google.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
+  // Contact page map, Turnstile, GTM's <noscript> iframe if a container is ever set, and the
+  // GoHighLevel booking calendar on /free-consultation (GHL_BOOKING_URL).
+  ['frame-src', 'https://maps.google.com', 'https://api.leadconnectorhq.com', 'https://link.msgsndr.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
   ['object-src', "'none'"],
   ['base-uri', "'self'"],
   ['form-action', "'self'"],

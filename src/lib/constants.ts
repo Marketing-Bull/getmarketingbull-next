@@ -10,6 +10,13 @@
  */
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-D5G7PCS5K0';
 
+/**
+ * GoHighLevel booking widget URL for the 20-minute call, e.g.
+ * https://api.leadconnectorhq.com/widget/booking/<calendarId>. Empty: /free-consultation
+ * shows the request form instead. Its origin must be in frame-src (next.config.ts).
+ */
+export const GHL_BOOKING_URL = process.env.NEXT_PUBLIC_GHL_BOOKING_URL || '';
+
 /** Ahrefs Web Analytics site key. Public: it ships in every page, like the GA id. */
 export const AHREFS_ANALYTICS_KEY = '6woMTP64U6laeFae0BJsHQ';
 
@@ -321,7 +328,6 @@ export const NAV_LINKS = [
 export const TESTIMONIALS = [
   { name: 'Todd D. Muhlstock, Esq.', company: 'WeSueThem.com', quote: "I have personally referred this team to colleagues and clients because I knew I could trust the results. They don't just generate leads — they make sure you close them.", rating: 5 },
   { name: 'Angela McMullin', company: '3D Dental', quote: 'Alexander is the best! He goes above and beyond to make sure his clients are happy and getting results.', rating: 5 },
-  { name: 'Isak Yuhan', company: '1-800-HURT-511', quote: 'They delivered results beyond expectations.', rating: 5 },
   { name: 'Laura Cole, Esq.', company: 'Attorney at Law', quote: 'Marketing Bull is excellent!!', rating: 5 },
   { name: 'Vinay Gaonkar', company: 'GreenBills', quote: 'Excellent results on leads and client conversions.', rating: 5 },
 ];
