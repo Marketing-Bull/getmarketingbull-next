@@ -97,7 +97,18 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    return LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true }));
+    return [
+      // intake.getmarketingbull.com was a one-page landing site for the audit. It now lives
+      // here, so every URL on that host goes to the audit's product page. Needs the subdomain
+      // added to this Vercel project as a domain; see CLAUDE.md.
+      {
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: 'intake.getmarketingbull.com' }],
+        destination: 'https://www.getmarketingbull.com/products/intake-gap-audit',
+        permanent: true,
+      },
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+    ];
   },
   // Security headers on every response. CSP is defined above.
   async headers() {
