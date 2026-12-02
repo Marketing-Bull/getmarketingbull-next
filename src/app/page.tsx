@@ -127,11 +127,12 @@ export default function HomePage() {
               Marketing Bull is a senior consultancy in West Palm Beach. We find where a firm is losing cases or patients, build the system that fixes it, and stay accountable for the number it was meant to move.
             </p>
             <div className="flex flex-row flex-wrap gap-3">
-              <Button variant="primary" size="lg" href="/after-hours-call-test">Get a free after-hours call test</Button>
-              <Button variant="secondary" size="lg" href="/free-consultation">Book a 20-minute call</Button>
+              <Button variant="primary" size="lg" href="/free-consultation">Book a 20-minute call</Button>
+              <Button variant="secondary" size="lg" href="/pi-intake-scorecard">Score your intake (free)</Button>
             </div>
-            <p className="mt-6 text-sm text-slate-400">
-              We call your firm or practice after hours like a new client would, then send you what happened, with timestamps.
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <a href="#approach" className="font-semibold text-slate-400 hover:text-white transition">How we work ↓</a>
+              <Link href="/ai-website-audit" className="font-semibold text-slate-400 hover:text-white transition">Built your site with AI? Audit it free →</Link>
             </p>
           </div>
         </div>
