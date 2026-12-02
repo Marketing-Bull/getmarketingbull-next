@@ -75,6 +75,8 @@ export interface Offer {
    */
   problemSources?: { label: string; url: string }[];
   includes: string[];
+  /** Areas the engagement grades, shown as a numbered list on the product page. */
+  gradedAreas?: { name: string; question: string }[];
   notIncluded: string[];
   process: { title: string; desc: string }[];
   faqs: { q: string; a: string }[];
@@ -152,11 +154,23 @@ export const OFFERS: Offer[] = [
     includes: [
       'Two mystery-shop calls scored on a timestamped scorecard: one during business hours, one after hours',
       'Web form and chat response test with timestamps',
-      'Full audit against the Marketing Bull Intake Checklist (speed-to-lead, coverage, follow-up, qualification, attribution)',
+      'Full audit against the Marketing Bull Intake Checklist, with a grade from A to F on each of the 10 areas listed below',
       'CRM and intake workflow review, if you give us read-only access',
       'Intake ROI Report: a personalized "cost of lost opportunity" estimate using your lead volume and average case value',
       'Prioritized fix list: what to change first, what it costs, and what it\'s worth',
       '45-minute readout call to walk through the scorecards and report',
+    ],
+    gradedAreas: [
+      { name: 'Speed to lead', question: 'How fast does your team respond to a new call, form or chat?' },
+      { name: 'Call answer rate', question: 'What share of calls does a person actually answer?' },
+      { name: 'After-hours handling', question: 'What happens to a call that comes in after 5 pm or on a weekend?' },
+      { name: 'Sign-up rate', question: 'Of the calls that connect, how many become signed clients?' },
+      { name: 'Follow-up', question: 'What happens to a lead that doesn\'t sign on the first call?' },
+      { name: 'Call review', question: 'Does anyone at the firm listen back to intake calls and correct them?' },
+      { name: 'CRM and lead tracking', question: 'Can you trace every lead from its first contact to a signed case?' },
+      { name: 'Staff training and scripts', question: 'Does every intake specialist know what to say and ask?' },
+      { name: 'Referral tracking', question: 'Do you know which referral sources send cases worth taking?' },
+      { name: 'Marketing attribution', question: 'Can you tell which ads produce signed cases, and which only produce calls?' },
     ],
     notIncluded: [
       'Implementation of the fixes (that\'s a separate engagement, and this audit is credited toward it)',
