@@ -2,7 +2,7 @@
 
 ## Project
 
-Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with one API route (`/api/lead`). No database.
+Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with two API routes (`/api/lead`, `/api/site-audit`). One Neon Postgres table, `site_audits`, logs every AI Website Audit run (`lib/auditLog.ts`); nothing else is stored.
 
 ## Stack
 
@@ -44,6 +44,7 @@ src/
                          breadcrumbSchema(), caseStudySchema(), personSchema(), portfolioSchema()
     metadata.ts          pageMeta(): canonical + og:url (+ og:type article) per page
     alert.ts             sendAlert(): email/Slack alert when a lead is lost or partly delivered
+    auditLog.ts          logAudit()/markAuditLead(): one row per audit run in Neon's site_audits (site, score, findings, error; no visitor details), marked when that site's audit becomes a lead; off when AUDIT_DATABASE_URL is unset
     blog.ts              POSTS (hardcoded)
     portfolio.ts         PORTFOLIO: the client sites on /websites, facts read from each live site (no traffic or rankings)
     resources.ts         RESOURCES: /resources entries; skills are copied from the private claude-skills repo
@@ -85,4 +86,4 @@ GA4 loads from Google's canonical gtag snippet, server-rendered into `<head>` in
 
 ## Env
 
-See `.env.example`. `LEAD_GHL_API_KEY`, `LEAD_GHL_LOCATION_ID`, `LEAD_WEBHOOK_URL`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL`, `LEAD_ALERT_EMAIL`, `LEAD_ALERT_WEBHOOK_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `PAGESPEED_API_KEY`.
+See `.env.example`. `LEAD_GHL_API_KEY`, `LEAD_GHL_LOCATION_ID`, `LEAD_WEBHOOK_URL`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL`, `LEAD_ALERT_EMAIL`, `LEAD_ALERT_WEBHOOK_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `PAGESPEED_API_KEY`, `AUDIT_DATABASE_URL`.
