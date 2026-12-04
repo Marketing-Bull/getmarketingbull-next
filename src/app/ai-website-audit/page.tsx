@@ -79,8 +79,8 @@ const FAQS = [
     a: 'It checks the page you enter (usually your homepage) plus your robots.txt, sitemap and llms.txt. Run it on your most important practice-area or service pages too.',
   },
   {
-    q: 'Do you store my website?',
-    a: 'No. The page is fetched, checked and discarded. If you ask for the prompt, we keep your name, email, mobile number, website address and the audit report so we can follow up.',
+    q: 'What do you keep from the audit?',
+    a: 'A record of each audit: the address you entered, the score and what the audit found. We do not keep a copy of your page. If you ask for the prompt, we also keep your name, email, mobile number and the audit report so we can follow up.',
   },
 ];
 

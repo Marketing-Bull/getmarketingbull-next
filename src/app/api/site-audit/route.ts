@@ -2,13 +2,15 @@ import { lookup } from 'node:dns';
 import http from 'node:http';
 import https from 'node:https';
 import { isIP, type LookupFunction } from 'node:net';
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
+import { logAudit } from '@/lib/auditLog';
 import { auditSite, scanSecrets, type SecretHit, type Speed } from '@/lib/siteAudit';
 
 /**
  * AI Website Audit endpoint (/ai-website-audit). Fetches a visitor-supplied URL server-side,
  * the way a crawler without JavaScript sees it, plus /robots.txt, /sitemap.xml and /llms.txt,
- * and returns the findings from lib/siteAudit.ts. Nothing is stored.
+ * and returns the findings from lib/siteAudit.ts. The page itself is not kept; each run's site, score
+ * and findings (or its error) are saved to the site_audits table by lib/auditLog.ts after responding.
  *
  * Fetching arbitrary URLs from our server is an SSRF risk, so every hop (including redirects,
  * which are followed by hand) must be http(s) on the default port, and the socket connects only
@@ -338,10 +340,15 @@ export async function POST(req: Request) {
       speed,
     });
     console.log('[site-audit]', url.host, result.score, result.platform ?? '-', result.findings.map((f) => f.id).join(','));
+    after(() => logAudit(start.href, { result, mobileSpeed: speed?.score ?? null }));
     return NextResponse.json({ ok: true, result });
   } catch (e) {
-    if (e instanceof AuditError) return NextResponse.json({ ok: false, error: e.message }, { status: 422 });
+    if (e instanceof AuditError) {
+      after(() => logAudit(start.href, { error: e.message }));
+      return NextResponse.json({ ok: false, error: e.message }, { status: 422 });
+    }
     const timeout = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
+    after(() => logAudit(start.href, { error: timeout ? 'timeout' : 'could not load' }));
     console.warn('[site-audit] fetch failed', start.host, e);
     return NextResponse.json(
       { ok: false, error: timeout ? 'The site took too long to answer. Try again, or check that it loads in your browser.' : `We couldn't load ${start.host}. Check the address and that the site is live.` },

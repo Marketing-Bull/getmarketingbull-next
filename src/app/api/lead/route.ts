@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { sendAlert } from '@/lib/alert';
+import { markAuditLead } from '@/lib/auditLog';
 import { AUDIT_FINISH_PRODUCT, COMPANY, OFFERS, SMS_CONSENT_LABEL, SMS_OPT_IN_CONFIRMATION } from '@/lib/constants';
 
 /**
@@ -447,6 +448,7 @@ export async function POST(req: Request) {
   }
 
   console.log('[lead] delivery results:', summary);
+  if (lead.source === 'ai-website-audit') after(() => markAuditLead(lead.website, lead.product || 'fix prompt'));
 
   const asset = LEAD_MAGNET_ASSETS[lead.source];
   if (leadMagnet && asset) {
