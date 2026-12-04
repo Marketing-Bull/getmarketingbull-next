@@ -20,6 +20,14 @@ const FAILURES = [
   { title: 'Attribution', body: 'Firms know cost per click. Very few know cost per signed case. Without the second number, the marketing budget is a guess.' },
 ];
 
+// Intake OS public positioning: talk about outcomes, never the machinery behind them.
+const OUTCOMES = [
+  { title: 'Missed-call recovery', body: 'A missed call gets a response right away. If nobody picks up at 8:40 pm on a Friday, the caller hears back that night, and your team starts Saturday with the lead and a name on it.' },
+  { title: 'Lead state control', body: 'Every lead is in a known state: new, contacted, waiting on the prospect, waiting on paperwork, signed, or turned down with a reason. Your intake manager sees every open lead on one screen.' },
+  { title: 'Staff never guess what to do', body: 'Each lead comes with its next step and the person who owns it. A new hire runs intake the same way as your best specialist in their first week.' },
+  { title: 'Marketing attribution without chaos', body: 'You can trace each signed case back to the ad, search or referral that produced it. Budget decisions use cost per signed case, not cost per click.' },
+];
+
 const SHORT_ANSWER =
   'Intake optimization fixes what happens after a prospect calls or fills in a form, so a firm signs more of the cases it already pays to generate. We measure first, with two scored mystery-shop calls, a timed web-form test and an ROI report, then build only what the numbers call for.';
 
@@ -83,6 +91,26 @@ export default function IntakeOptimizationPage() {
             <p>
               <Link href={`/products/${audit.slug}`} className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-red-600">Everything in the Intake Gap Audit →</Link>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-24 bg-slate-950 text-white">
+        <div className="container-md">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-400 mb-3">What we build after the audit</p>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-6 max-w-3xl">Four things a fixed intake does every day.</h2>
+          <p className="text-lg text-slate-300 leading-relaxed max-w-3xl mb-4">
+            We install an intake system that ensures every lead gets an immediate response and consistent follow-up until they convert or disqualify, without your staff having to guess what to do next.
+          </p>
+          <p className="text-xl font-black mb-12">We don&apos;t sell automation. We install control.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-800 border border-slate-800">
+            {OUTCOMES.map((o, i) => (
+              <div key={o.title} className="bg-slate-950 p-8 md:p-10">
+                <span className="text-xs font-black text-red-400">0{i + 1}</span>
+                <h3 className="mt-3 text-xl font-black tracking-tight">{o.title}</h3>
+                <p className="mt-3 text-slate-300 leading-relaxed">{o.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

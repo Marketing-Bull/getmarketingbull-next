@@ -82,6 +82,8 @@ export interface Offer {
    */
   problemSources?: { label: string; url: string }[];
   includes: string[];
+  /** Areas the engagement grades, shown as a numbered list on the product page. */
+  gradedAreas?: { name: string; question: string }[];
   notIncluded: string[];
   process: { title: string; desc: string }[];
   faqs: { q: string; a: string }[];
@@ -159,11 +161,23 @@ export const OFFERS: Offer[] = [
     includes: [
       'Two mystery-shop calls scored on a timestamped scorecard: one during business hours, one after hours',
       'Web form and chat response test with timestamps',
-      'Full audit against the Marketing Bull Intake Checklist (speed-to-lead, coverage, follow-up, qualification, attribution)',
+      'Full audit against the Marketing Bull Intake Checklist, with a grade from A to F on each of the 10 areas listed below',
       'CRM and intake workflow review, if you give us read-only access',
       'Intake ROI Report: a personalized "cost of lost opportunity" estimate using your lead volume and average case value',
       'Prioritized fix list: what to change first, what it costs, and what it\'s worth',
       '45-minute readout call to walk through the scorecards and report',
+    ],
+    gradedAreas: [
+      { name: 'Speed to lead', question: 'How fast does your team respond to a new call, form or chat?' },
+      { name: 'Call answer rate', question: 'What share of calls does a person actually answer?' },
+      { name: 'After-hours handling', question: 'What happens to a call that comes in after 5 pm or on a weekend?' },
+      { name: 'Sign-up rate', question: 'Of the calls that connect, how many become signed clients?' },
+      { name: 'Follow-up', question: 'What happens to a lead that doesn\'t sign on the first call?' },
+      { name: 'Call review', question: 'Does anyone at the firm listen back to intake calls and correct them?' },
+      { name: 'CRM and lead tracking', question: 'Can you trace every lead from its first contact to a signed case?' },
+      { name: 'Staff training and scripts', question: 'Does every intake specialist know what to say and ask?' },
+      { name: 'Referral tracking', question: 'Do you know which referral sources send cases worth taking?' },
+      { name: 'Marketing attribution', question: 'Can you tell which ads produce signed cases, and which only produce calls?' },
     ],
     notIncluded: [
       'Implementation of the fixes (that\'s a separate engagement, and this audit is credited toward it)',
@@ -323,6 +337,67 @@ export const NAV_LINKS = [
     ],
   },
   { label: 'Start a Conversation', href: '/free-consultation', cta: true },
+];
+
+/**
+ * Footer link columns, grouped by what a visitor came to do: find their industry, pick a
+ * service, try a free tool, read a guide, or check who we are. Link text names the topic of the
+ * page it points to ("Law firm marketing", not "For Law Firms") because footer anchors are a
+ * sitewide internal-link signal. Guides are blog slugs; the footer drops any slug not in POSTS.
+ */
+export const FOOTER_NAV: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: 'Who we serve',
+    links: [
+      { label: 'Law firm marketing', href: '/services/law-firms' },
+      { label: 'Medical practice marketing', href: '/services/medical' },
+      { label: 'Intake optimization', href: '/services/intake-optimization' },
+    ],
+  },
+  {
+    title: 'How we help',
+    links: [
+      ...OFFERS.map((o) => ({ label: o.name, href: `/products/${o.slug}` })),
+      { label: 'All engagements', href: '/engagements' },
+    ],
+  },
+  {
+    title: 'Free tools',
+    links: [
+      { label: 'AI website audit', href: '/ai-website-audit' },
+      { label: 'PI intake scorecard', href: '/pi-intake-scorecard' },
+      { label: 'Florida Bar ad audit', href: '/resources#fl-bar-ad-audit' },
+      { label: 'RingDash call tracking', href: '/ringdash' },
+      { label: 'All free resources', href: '/resources' },
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      { label: 'Personal injury intake guide', href: '/blog/ultimate-guide-to-personal-injury-intake' },
+      { label: 'Speed to lead for law firms', href: '/blog/speed-is-key-when-converting-legal-leads-to-clients' },
+      { label: 'Launching an AI-built law firm site', href: '/blog/launching-an-ai-built-law-firm-website' },
+      { label: 'Patient recall systems', href: '/blog/patient-recall-system-reactivated-lapsed-patients' },
+      { label: 'All articles', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About and team', href: '/about-us' },
+      { label: 'Case studies', href: '/case-studies' },
+      { label: "Websites we've built", href: '/websites' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Contact', href: '/contact-us' },
+    ],
+  },
+];
+
+/** Our open-source apps. Off-topic for law and medical search, so they sit in the footer's bottom row. */
+export const FOOTER_APPS = [
+  { label: 'Recoup', href: '/recoup' },
+  { label: 'KeyVault', href: '/keyvault' },
+  { label: 'Markdown Editor', href: 'https://md.getmarketingbull.com' },
 ];
 
 export const TESTIMONIALS = [

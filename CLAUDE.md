@@ -2,7 +2,7 @@
 
 ## Project
 
-Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with one API route (`/api/lead`). No database.
+Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with two API routes (`/api/lead`, `/api/site-audit`). One Neon Postgres table, `site_audits`, logs every AI Website Audit run (`lib/auditLog.ts`); nothing else is stored.
 
 ## Stack
 
@@ -39,11 +39,12 @@ src/
                          OfferCTA, Reveal, TestimonialCarousel, VerticalPage, CallTracking, DeferredAnalytics,
                          AuditIllustrations (markup-drawn pictures for /ai-website-audit; sample data, aria-hidden)
   lib/
-    constants.ts         COMPANY, OFFERS, NAV_LINKS, TESTIMONIALS — single source of truth
+    constants.ts         COMPANY, OFFERS, NAV_LINKS, FOOTER_NAV, FOOTER_APPS, TESTIMONIALS — single source of truth
     schema.ts            organizationSchema, offerSchema(), faqSchema(),
                          breadcrumbSchema(), caseStudySchema(), personSchema(), portfolioSchema()
     metadata.ts          pageMeta(): canonical + og:url (+ og:type article) per page
     alert.ts             sendAlert(): email/Slack alert when a lead is lost or partly delivered
+    auditLog.ts          logAudit()/markAuditLead(): one row per audit run in Neon's site_audits (site, score, findings, error; no visitor details), marked when that site's audit becomes a lead; off when AUDIT_DATABASE_URL is unset
     blog.ts              POSTS (hardcoded)
     portfolio.ts         PORTFOLIO: the client sites on /websites, facts read from each live site (no traffic or rankings)
     resources.ts         RESOURCES: /resources entries; skills are copied from the private claude-skills repo
@@ -64,6 +65,7 @@ src/
 - Verticals are Law Firms and Medical Practices only. Home Services was deliberately removed; don't reintroduce it.
 - **SMS opt-in wording is registered with the carriers (A2P 10DLC / TCR).** `SMS_CONSENT_LABEL` (checkbox label) and `SMS_OPT_IN_CONFIRMATION` (text sent after an opted-in submit) in `constants.ts` must stay word for word; the checkbox stays optional and unchecked by default, with Privacy Policy and Terms links beside the form. `/get-started` is the registered opt-in URL and must answer 200, not redirect. The SMS sections of the privacy policy and terms are part of the same review.
 - **A Content-Security-Policy is enforced (`next.config.ts`).** Any new third-party script, iframe, image host or API the browser calls (an ad tag, a chat widget, an embed, a tag added inside a future GTM container) must have its origins added to `CSP` in the same change, or it is silently blocked in production. `script-src` keeps `'unsafe-inline'` on purpose: nonces would force every page to render dynamically.
+- **intake.getmarketingbull.com is retired.** It was a one-page audit landing site; `next.config.ts` 301s every URL on that host to `/products/intake-gap-audit`. Don't rebuild a separate intake site. The audit, its 10 graded areas (`gradedAreas`) and the Intake OS outcomes on `/services/intake-optimization` live on this site.
 - Mystery-shop language in the Intake Gap Audit must not promise recordings (Florida all-party consent). Keep "scored", not "recorded".
 - **Before writing or editing any prose** (page copy, blog posts, docs, PR descriptions, UI text), load the `anti-slop-web` skill in `.claude/skills/` and run its Step 5 audit on what you changed.
 - `.context/` is gitignored reference material. `.claude/settings.local.json` is personal.
@@ -84,4 +86,4 @@ GA4 loads from Google's canonical gtag snippet, server-rendered into `<head>` in
 
 ## Env
 
-See `.env.example`. `LEAD_GHL_API_KEY`, `LEAD_GHL_LOCATION_ID`, `LEAD_WEBHOOK_URL`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL`, `LEAD_ALERT_EMAIL`, `LEAD_ALERT_WEBHOOK_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `PAGESPEED_API_KEY`, `NEXT_PUBLIC_GHL_BOOKING_URL` (booking calendar on /free-consultation; empty shows the form).
+See `.env.example`. `LEAD_GHL_API_KEY`, `LEAD_GHL_LOCATION_ID`, `LEAD_WEBHOOK_URL`, `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL`, `LEAD_ALERT_EMAIL`, `LEAD_ALERT_WEBHOOK_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `PAGESPEED_API_KEY`, `AUDIT_DATABASE_URL`, `NEXT_PUBLIC_GHL_BOOKING_URL` (booking calendar on /free-consultation; empty shows the form).

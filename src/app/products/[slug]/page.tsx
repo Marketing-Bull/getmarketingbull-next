@@ -155,6 +155,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {offer.gradedAreas && (
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container-md">
+            <p className={`text-xs font-bold uppercase tracking-widest ${a.text} mb-3`}>What we grade</p>
+            <h2 className="text-3xl font-black tracking-tight text-slate-900 mb-10">{offer.gradedAreas.length} areas, each graded A to F</h2>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 border border-slate-200">
+              {offer.gradedAreas.map((area, i) => (
+                <li key={area.name} className="bg-white p-6 flex gap-5">
+                  <span className={`text-2xl font-black tabular-nums w-8 shrink-0 ${a.text}`}>{i + 1}</span>
+                  <div>
+                    <h3 className="font-bold text-slate-900">{area.name}</h3>
+                    <p className="mt-1 text-slate-600 leading-relaxed">{area.question}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {/* Process */}
       <section className="py-16 md:py-20 bg-white">
         <div className="container-md">
