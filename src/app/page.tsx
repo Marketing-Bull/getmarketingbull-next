@@ -34,7 +34,7 @@ const HOME_FAQS = [
   },
 ];
 
-const CLIENTS = ['1-800-HURT-511', 'WeSueThem.com', 'Queens Hyperbaric', 'Metropolitan Orthopedics', '3D Dental', 'GreenBills'];
+const CLIENTS = ['WeSueThem.com', 'Queens Hyperbaric', 'Metropolitan Orthopedics', '3D Dental', 'GreenBills'];
 
 const PRINCIPLES = [
   {
@@ -97,7 +97,7 @@ const WHO = [
 ];
 
 const OUTCOMES = [
-  { n: 'From zero', l: 'Brand, multilingual site, media buying, CRM and an intake call center for a new personal injury brand', src: '1-800-HURT-511' },
+  { n: 'Opening day', l: 'Brand, a website that books consultations, listings and social channels, all live before a new surgical center saw its first patient', src: 'Metropolitan Orthopedics' },
   { n: 'Full stack', l: 'Brand, website, local search, Google Ads and reviews for a specialty clinic patients had never searched for', src: 'Queens Hyperbaric' },
 ];
 
@@ -141,7 +141,7 @@ export default function HomePage() {
       {/* ── CLIENT STRIP ── */}
       <section className="bg-white border-b border-slate-100">
         <div className="container-md py-8 flex flex-col md:flex-row items-center gap-4 md:gap-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 shrink-0">Trusted by</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 shrink-0">Clients we&apos;ve worked with</p>
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-semibold text-slate-500">
             {CLIENTS.map((c) => <li key={c}>{c}</li>)}
           </ul>

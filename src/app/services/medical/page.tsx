@@ -33,7 +33,6 @@ export default function MedicalPage() {
         'Google Business Profile and Maps as the primary front door for local medical search.',
         'Online scheduling and EHR-adjacent booking integrations, without touching PHI.',
         'Review generation that stays inside platform rules and patient-consent norms.',
-        'Personal-injury referral relationships between medical providers and PI firms in South Florida.',
       ]}
       faqs={[
         { q: 'Will you need access to our EHR or patient data?', a: 'No. Nothing we build touches protected health information. Booking integrations are handled through the scheduling vendor\'s public tools, and content review happens with your clinicians, not your records.' },

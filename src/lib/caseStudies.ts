@@ -33,32 +33,6 @@ const WEBSITE_SOURCE_REAUDIT = 'Re-audit of the live site after its redesign or 
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: '1-800-hurt-511',
-    client: '1-800-HURT-511',
-    kind: 'Engagement',
-    vertical: 'Law',
-    industry: 'Personal injury referral brand',
-    location: 'New York City',
-    summary: 'A brand-new personal injury referral brand built from the ground up: brand, multilingual website, media buying, CRM and an intake call center, run as one program.',
-    constraint:
-      'A brand-new personal injury referral brand launching into the most competitive PI market in the country. No inbound calls, no intake infrastructure, no CRM, no call-center process, and a multilingual audience speaking English, Spanish, Russian, and Uzbek to reach with expensive offline media.',
-    action:
-      'We built the business from the ground up across brand, marketing, and operations. Brand identity and a multilingual, SEO-built website launched alongside a coordinated media program: twenty billboard placements across New York City for a year, six months of Hispanic radio with a commissioned jingle, negotiated television placements, and paid digital across Google, Meta, Snapchat, TikTok, and display. On the operations side, we implemented a custom Zoho CRM and deployed a full intake call center so every lead was captured and routed.',
-    result:
-      'The brand launched with every piece working together: a multilingual site, offline and digital media under one plan, and a CRM and call center so every inbound lead was captured and routed.',
-    proof: [
-      'Brand, website, media, CRM and intake built as one program',
-      'Website in English, Spanish, Russian and Uzbek',
-      'Billboards, Hispanic radio, TV and paid digital run as one plan',
-      'Custom Zoho CRM and a full intake call center',
-    ],
-    services: ['Brand design', 'Multilingual website (EN / ES / RU / UZ)', 'SEO', 'Google, Meta, Snapchat, TikTok, Display ads', 'Billboard, radio, and TV buying', 'Zoho CRM implementation', 'Intake call-center deployment'],
-    quote: { text: 'They delivered results beyond expectations.', name: 'Isak Yuhan', title: '1-800-HURT-511' },
-    source: 'Published case study, getmarketingbull.com (migrated Sep 2026); client testimonial. Outcome figures removed Oct 2026 pending documentation.',
-    published: '2026-09-03',
-    featured: true,
-  },
-  {
     slug: 'queens-hyperbaric',
     client: 'Queens Hyperbaric',
     kind: 'Engagement',
@@ -71,7 +45,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     action:
       'We built the full patient-acquisition stack in sequence: a brand style guide and website first, then local search through Google Business Profile optimization and Maps presence, followed by Google Ads, a dedicated landing page, review generation, social content and advertising, and a video commercial. The system was designed to make an unfamiliar treatment feel credible and easy to ask about.',
     result:
-      'The clinic now has one system for being found, being trusted and being booked, and Marketing Bull continues to work with the practice on patient acquisition.',
+      'The clinic came out of the engagement with one system for being found, being trusted and being booked.',
     proof: [
       'Brand, website, and social content delivered as a first-phase package',
       'Local search, Google Ads, and reputation running as one system',
@@ -105,30 +79,6 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 
   // Website builds, 2026. Facts from the live-site audit in src/lib/portfolio.ts.
-  {
-    slug: 'i-95-accidents',
-    client: 'I-95 Accidents',
-    kind: 'Website build',
-    vertical: 'Law',
-    industry: 'Crash-report referral site',
-    location: 'I-95, Florida to Maine',
-    summary: 'Live crash reports for all fifteen I-95 states and 105 towns along the corridor, refreshed every fifteen minutes, built as a referral asset that routes injured drivers to counsel.',
-    constraint:
-      'After a highway crash, people search for what happened, often from a phone on the shoulder. A referral asset has to be the page that answers that search: fresh data, a page for every state, and a load time that holds up on a weak connection.',
-    action:
-      'We built a static site on Cloudflare fed by an automated data pipeline: crash reports with date, time, exit and map, refreshed every fifteen minutes and kept for thirty days, each on its own page. Each of the fifteen I-95 states and 105 towns along the corridor has a page, CollectionPage, ItemList and FAQ markup structure the live list, and titles, a sitemap and robots rules mean new reports are crawled as they publish. Two tap-to-call paths for injured drivers sit at the top of the page beside a link to live traffic cameras, and GA4 runs on every page. The code and the pipeline live in the client\'s own repository.',
-    result:
-      'i-95accidents.com is live with 216 pages, updating itself every fifteen minutes from a static, image-free homepage.',
-    proof: [
-      '15 state pages and 105 town pages',
-      'A page for every crash, refreshed every 15 minutes, kept 30 days',
-      'CollectionPage, ItemList and FAQ markup',
-      'Code and data pipeline owned by the client',
-    ],
-    services: ['Website design and build', 'Automated data pipeline', 'State and town pages', 'Technical SEO', 'Structured data', 'GA4 setup', 'Tap-to-call intake paths'],
-    source: WEBSITE_SOURCE_REAUDIT,
-    published: '2026-10-24',
-  },
   {
     slug: 'claims-match',
     client: 'Claims Match',
