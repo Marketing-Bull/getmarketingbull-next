@@ -601,6 +601,11 @@ export interface AppProject {
   url?: string;
   /** Public source repository. Omitted when the source is private (RingDash). */
   repo?: string;
+  /** Public TestFlight invite (testflight.apple.com/join/…), when one exists. */
+  testflight?: string;
+  /** For apps with no public build: what a visitor can ask for, e.g. "the Recoup TestFlight beta".
+   *  Renders a "Request access" link to /contact-us?app=<slug>, which prefills the message. */
+  requestAccess?: string;
   platform: string;
   /** How it ships today, shown as a badge. */
   status: string;
@@ -660,6 +665,7 @@ export const APPS: AppProject[] = [
     name: 'Recoup',
     repo: 'https://github.com/Marketing-Bull/amb-recoup',
     page: '/recoup',
+    testflight: 'https://testflight.apple.com/join/QGcGHjQe',
     platform: 'iPhone, iPad and Mac',
     status: 'TestFlight beta',
     launched: '2026',
@@ -684,6 +690,7 @@ export const APPS: AppProject[] = [
     name: 'KeyVault',
     repo: 'https://github.com/Marketing-Bull/KeyVault',
     page: '/keyvault',
+    requestAccess: 'a KeyVault build for Mac',
     platform: 'Mac',
     status: 'Source available',
     launched: '2026',
@@ -740,3 +747,8 @@ export const APPS: AppProject[] = [
     ],
   },
 ];
+
+/** Prefilled contact-form messages for "Request access" links, keyed by app slug. */
+export const APP_ACCESS_REQUESTS: Record<string, string> = Object.fromEntries(
+  APPS.filter((a) => a.requestAccess && !a.testflight).map((a) => [a.slug, `I'd like access to ${a.requestAccess}.`]),
+);

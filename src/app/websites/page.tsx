@@ -242,6 +242,11 @@ export default function WebsitesPage() {
                     {a.page && (
                       <Link href={a.page} className="font-semibold text-white hover:text-red-400 transition">About {a.name} →</Link>
                     )}
+                    {a.testflight ? (
+                      <a href={a.testflight} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-red-400 transition">Join the TestFlight beta ↗</a>
+                    ) : a.requestAccess ? (
+                      <Link href={`/contact-us?app=${a.slug}#send-message`} className="font-semibold text-white hover:text-red-400 transition">Request access →</Link>
+                    ) : null}
                     {a.repo && (
                       <a href={a.repo} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-300 hover:text-red-400 transition">Source on GitHub ↗</a>
                     )}
