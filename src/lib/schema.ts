@@ -13,14 +13,14 @@ export const organizationSchema = {
   description: COMPANY.tagline,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '319 Clematis Street, Suite 300',
+    streetAddress: COMPANY.street,
     addressLocality: COMPANY.city,
     addressRegion: COMPANY.state,
     postalCode: COMPANY.zip,
     addressCountry: 'US',
   },
   areaServed: ['Florida', 'United States'],
-  sameAs: Object.values(COMPANY.social),
+  sameAs: [...Object.values(COMPANY.social), COMPANY.googleProfile],
 };
 
 export function offerSchema(offer: Offer) {
@@ -84,7 +84,7 @@ export function caseStudySchema(cs: {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${cs.client} — Case Study`,
+    headline: `${cs.client} case study`,
     description: cs.summary,
     url,
     datePublished: cs.published,
@@ -95,7 +95,7 @@ export function caseStudySchema(cs: {
     about: {
       '@type': 'Organization',
       name: cs.client,
-      description: `${cs.industry} — ${cs.location}`,
+      description: `${cs.industry}, ${cs.location}`,
     },
   };
 }

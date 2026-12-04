@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
-import { COMPANY, OFFERS, type Offer } from '@/lib/constants';
+import { COMPANY, GHL_BOOKING_URL, type Offer } from '@/lib/constants';
 import { pageMeta } from '@/lib/metadata';
 
 /**
@@ -19,16 +18,21 @@ export const consultationMetadata: Metadata = pageMeta({
 const WHAT_TO_EXPECT = [
   { step: '01', title: 'Where the leak is', desc: 'Five minutes on where you\'re losing cases or patients today: search, the site, or the phone.' },
   { step: '02', title: 'Which engagement, if any', desc: 'We match it to one of four fixed-scope engagements. If none fits, we say so and point you somewhere useful.' },
-  { step: '03', title: 'No surprises afterward', desc: 'You leave the call with the scope, the deliverable, and the fee — in writing, before anything begins. Nothing moves after that.' },
+  { step: '03', title: 'No surprises afterward', desc: 'You leave the call with the scope, the deliverable, and the fee in writing before anything begins. Nothing moves after that.' },
 ];
 
-export default function ConsultationPage({ offer, source }: { offer?: Offer; source: string }) {
+/**
+ * `calendar` swaps the request form for the GHL booking widget, when GHL_BOOKING_URL is set and no
+ * offer is being asked about. /get-started never passes it: the A2P opt-in page must show the form.
+ */
+export default function ConsultationPage({ offer, source, calendar = false }: { offer?: Offer; source: string; calendar?: boolean }) {
+  const showCalendar = calendar && !offer && Boolean(GHL_BOOKING_URL);
   return (
     <>
       <section className="relative bg-slate-950 text-white overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
-        <div className="container-md relative py-20 md:py-24 max-w-4xl text-center">
-          <p className="inline-flex items-center gap-2 text-red-400 font-semibold text-xs uppercase tracking-[0.2em] mb-6 border border-red-500/20 bg-red-500/5 px-4 py-1.5 rounded-full">
+        <div className="container-md relative py-12 md:py-24 max-w-4xl text-center">
+          <p className="hidden md:inline-flex items-center gap-2 text-red-400 font-semibold text-xs uppercase tracking-[0.2em] mb-6 border border-red-500/20 bg-red-500/5 px-4 py-1.5 rounded-full">
             A conversation, not a pitch
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] mb-5">
@@ -37,12 +41,12 @@ export default function ConsultationPage({ offer, source }: { offer?: Offer; sou
           <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
             {offer
               ? `${offer.timeline}. Tell us about your firm and we'll scope it, price it, and confirm it's the right fit before anything begins.`
-              : 'Where you are, what has been tried, and where we would look first. We will say plainly whether we are the right fit — and if not, where to go instead.'}
+              : 'Where you are, what has been tried, and where we would look first. We will say plainly whether we are the right fit, and if not, where to go instead.'}
           </p>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-12 md:py-20 bg-white">
         <div className="container-md max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14">
             <div>
@@ -66,26 +70,33 @@ export default function ConsultationPage({ offer, source }: { offer?: Offer; sou
                 <a href={`mailto:${COMPANY.email}`} className="mt-4 block text-slate-600 hover:text-slate-900 text-sm">{COMPANY.email}</a>
               </div>
 
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Already know what you want?</p>
-                <ul className="space-y-2">
-                  {OFFERS.map((o) => (
-                    <li key={o.slug}>
-                      <Link href={`/products/${o.slug}`} className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm hover:border-slate-900 transition">
-                        <span className="font-semibold text-slate-900">{o.name}</span>
-                        <span className="text-slate-500">{o.timeline} →</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
-            <div>
-              <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 lg:sticky lg:top-24">
-                <h2 className="text-2xl font-black tracking-tight text-slate-900 mb-1">Request the call</h2>
-                <p className="text-slate-500 mb-7 text-sm">We reply within one business day with two times to pick from.</p>
-                <ContactForm product={offer?.name} source={source} submitLabel="Request a conversation" />
+            {/* First on phones, so the booking step is on the first screen instead of below the fold. */}
+            <div className="order-first lg:order-none">
+              <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 md:p-8 lg:sticky lg:top-24">
+                {showCalendar ? (
+                  <>
+                    <h2 className="text-2xl font-black tracking-tight text-slate-900 mb-1">Pick a time</h2>
+                    <p className="text-slate-500 mb-5 text-sm">Twenty minutes by phone. Your confirmation arrives by email as soon as you book.</p>
+                    <iframe
+                      src={GHL_BOOKING_URL}
+                      title="Book a 20-minute call with Marketing Bull"
+                      className="w-full h-[760px] border-0"
+                      loading="eager"
+                    />
+                    <p className="mt-4 text-xs text-slate-500 text-center">
+                      No time works? Call <a href={`tel:${COMPANY.phoneE164}`} className="font-semibold text-red-600">{COMPANY.phone}</a> or email{' '}
+                      <a href={`mailto:${COMPANY.email}`} className="font-semibold text-slate-700">{COMPANY.email}</a>.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-2xl font-black tracking-tight text-slate-900 mb-1">Request the call</h2>
+                    <p className="text-slate-500 mb-7 text-sm">We reply within one business day with two times to pick from.</p>
+                    <ContactForm product={offer?.name} source={source} submitLabel="Request a conversation" />
+                  </>
+                )}
               </div>
             </div>
           </div>

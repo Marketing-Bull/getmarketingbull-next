@@ -28,6 +28,30 @@ export interface Resource {
 
 export const RESOURCES: Resource[] = [
   {
+    slug: 'ai-website-audit',
+    name: 'AI Website Audit',
+    kind: 'Free tool',
+    summary:
+      'Checks a website built with an AI builder (Lovable, Bolt, v0, Base44, ChatGPT) for what those tools leave behind, scores it, and writes a prompt you paste back into the builder to fix every problem.',
+    audience: 'Law firms and medical practices that built or refreshed their site with an AI tool.',
+    coversLabel: 'What it checks',
+    covers: [
+      'Whether search engines and AI assistants receive your content, or a blank JavaScript shell',
+      'noindex tags, robots.txt blocks and canonicals pointing at the builder\'s preview domain',
+      'Placeholder titles, descriptions, text, badges, favicons and share images',
+      'Tap-to-call, mobile viewport, headings and image alt text',
+      'Business structured data, XML sitemap, llms.txt and analytics',
+    ],
+    output: 'A 0–100 score with every problem ranked by severity, and a copy-paste fix prompt for your AI builder.',
+    howTo: [
+      'Enter your website address and run the audit.',
+      'Get the fix prompt by entering your name and email.',
+      'Paste it into the tool that built your site, answer its questions with your real details, then run the audit again.',
+    ],
+    links: [{ label: 'Run the audit', href: '/ai-website-audit', note: 'Free, takes about 20 seconds' }],
+    updated: '2026-11-11',
+  },
+  {
     slug: 'fl-bar-ad-audit',
     name: 'Florida Bar Ad Audit',
     kind: 'Claude skill',
@@ -111,6 +135,7 @@ export const RESOURCES: Resource[] = [
       'Missed calls start landing in your callback queue, and your reports start filling in.',
     ],
     links: [
+      { label: 'See the RingDash screens', href: '/ringdash', note: 'Desktop and phone' },
       { label: 'Talk to us about RingDash', href: '/free-consultation', note: 'Twenty minutes, no obligation' },
     ],
     caveat:
@@ -141,6 +166,7 @@ export const RESOURCES: Resource[] = [
     ],
     links: [
       { label: 'View the source', href: 'https://github.com/Marketing-Bull/amb-recoup', note: 'github.com/Marketing-Bull/amb-recoup' },
+      { label: 'About Recoup', href: '/recoup', note: 'Features, privacy and how to get it' },
     ],
     updated: '2026-09-16',
   },
@@ -168,6 +194,7 @@ export const RESOURCES: Resource[] = [
     ],
     links: [
       { label: 'View the source', href: 'https://github.com/Marketing-Bull/amb-recoup-web', note: 'github.com/Marketing-Bull/amb-recoup-web' },
+      { label: 'About Recoup', href: '/recoup', note: 'Both versions side by side' },
     ],
     updated: '2026-07-23',
   },
@@ -184,7 +211,7 @@ export const RESOURCES: Resource[] = [
       'AES-256-GCM encryption per field, with the key in the macOS Keychain and Touch ID to unlock',
       'Auto-lock on idle and screen sleep, and copied values that clear after 30 seconds',
       'Expiry dates that warn you before a credential lapses, plus tags and notes',
-      'Scoped read or read-write grants so a named script or agent can use one entry, not the whole vault',
+      'A per-entry record of which named scripts or agents may read or update it, revocable at any time',
     ],
     output:
       'An encrypted vault on your own machine, with encrypted export and import for backups. Nothing is sent to a cloud service.',
@@ -195,6 +222,7 @@ export const RESOURCES: Resource[] = [
     ],
     links: [
       { label: 'View the source', href: 'https://github.com/Marketing-Bull/KeyVault', note: 'github.com/Marketing-Bull/KeyVault' },
+      { label: 'About KeyVault', href: '/keyvault', note: 'Features, security and how to get it' },
     ],
     updated: '2026-07-29',
   },

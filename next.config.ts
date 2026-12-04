@@ -24,13 +24,17 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   // Blog posts lived at the root on WordPress
   { source: '/ultimate-guide-to-personal-injury-intake', destination: '/blog/ultimate-guide-to-personal-injury-intake' },
   { source: '/speed-is-key-when-converting-legal-leads-to-clients', destination: '/blog/speed-is-key-when-converting-legal-leads-to-clients' },
-  { source: '/the-ultimate-guide-to-dermatology-marketing-10-creative-ideas-to-boost-your-practice', destination: '/services/medical' },
+  { source: '/the-ultimate-guide-to-dermatology-marketing-10-creative-ideas-to-boost-your-practice', destination: '/blog/dermatology-practice-marketing' },
 
   // Case studies with real published content get their own page; everything else → index
-  { source: '/case_studies/1-800-hurt-511', destination: '/case-studies/1-800-hurt-511' },
   { source: '/case_studies/queens-hyperbaric', destination: '/case-studies/queens-hyperbaric' },
   { source: '/case_studies/metropolitan-orthopedics', destination: '/case-studies/metropolitan-orthopedics' },
   { source: '/case_studies/:slug', destination: '/case-studies' },
+
+  // Case study pages we removed
+  { source: '/case-studies/linder-diaz-law', destination: '/case-studies' },
+  { source: '/case-studies/1-800-hurt-511', destination: '/case-studies' },
+  { source: '/case-studies/i-95-accidents', destination: '/case-studies' },
 ];
 
 /**
@@ -56,6 +60,14 @@ const GOOGLE_ANALYTICS = [
   'https://*.google.com',
 ];
 
+// With Google Signals on, GA4 sends a ga-audiences image beacon to the visitor's regional Google
+// domain (www.google.de, www.google.co.uk…), not google.com. CSP has no TLD wildcard, so the
+// common regional domains are listed; visitors elsewhere just lose that beacon, nothing breaks.
+const GOOGLE_REGIONAL = [
+  'ca', 'com.mx', 'com.br', 'com.ar', 'co.uk', 'ie', 'de', 'fr', 'es', 'it', 'nl', 'be', 'ch',
+  'at', 'se', 'no', 'dk', 'pl', 'pt', 'com.au', 'co.nz', 'co.in', 'co.jp', 'com.ph', 'co.za',
+].map((tld) => `https://*.google.${tld}`);
+
 // Ahrefs Web Analytics: the script and its /api/event and /api/error beacons share one origin.
 const AHREFS = 'https://analytics.ahrefs.com';
 
@@ -63,11 +75,12 @@ const CSP = [
   ["default-src", "'self'"],
   ['script-src', "'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : []), 'https://*.googletagmanager.com', 'https://challenges.cloudflare.com', 'https://va.vercel-scripts.com', AHREFS, ...toolbar()],
   ['style-src', "'self'", "'unsafe-inline'", ...toolbar()],
-  ['img-src', "'self'", 'data:', 'blob:', ...GOOGLE_ANALYTICS, ...toolbar('https://vercel.com')],
+  ['img-src', "'self'", 'data:', 'blob:', ...GOOGLE_ANALYTICS, ...GOOGLE_REGIONAL, ...toolbar('https://vercel.com')],
   ['font-src', "'self'", 'data:', ...toolbar('https://assets.vercel.com')],
   ['connect-src', "'self'", ...GOOGLE_ANALYTICS, 'https://challenges.cloudflare.com', 'https://va.vercel-scripts.com', AHREFS, ...toolbar('wss://ws-us3.pusher.com')],
-  // Contact page map, Turnstile, and GTM's <noscript> iframe if a container is ever set.
-  ['frame-src', 'https://maps.google.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
+  // Contact page map, Turnstile, GTM's <noscript> iframe if a container is ever set, and the
+  // GoHighLevel booking calendar on /free-consultation (GHL_BOOKING_URL).
+  ['frame-src', 'https://maps.google.com', 'https://api.leadconnectorhq.com', 'https://link.msgsndr.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
   ['object-src', "'none'"],
   ['base-uri', "'self'"],
   ['form-action', "'self'"],
@@ -86,7 +99,18 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    return LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true }));
+    return [
+      // intake.getmarketingbull.com was a one-page landing site for the audit. It now lives
+      // here, so every URL on that host goes to the audit's product page. Needs the subdomain
+      // added to this Vercel project as a domain; see CLAUDE.md.
+      {
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: 'intake.getmarketingbull.com' }],
+        destination: 'https://www.getmarketingbull.com/products/intake-gap-audit',
+        permanent: true,
+      },
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+    ];
   },
   // Security headers on every response. CSP is defined above.
   async headers() {

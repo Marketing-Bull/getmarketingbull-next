@@ -17,17 +17,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!offer) return {};
   return pageMeta({
     path: `/products/${offer.slug}`,
-    title: `${offer.name} — ${offer.step}`,
+    title: `${offer.name}: ${offer.step}`,
     description: offer.metaDescription ?? offer.short,
     ownOgImage: true,
   });
 }
 
-const ACCENT: Record<string, { text: string; bg: string; border: string; soft: string }> = {
-  red: { text: 'text-red-600', bg: 'bg-red-600', border: 'border-red-200', soft: 'bg-red-50' },
-  blue: { text: 'text-blue-600', bg: 'bg-blue-600', border: 'border-blue-200', soft: 'bg-blue-50' },
-  emerald: { text: 'text-emerald-700', bg: 'bg-emerald-600', border: 'border-emerald-200', soft: 'bg-emerald-50' },
-  amber: { text: 'text-amber-700', bg: 'bg-amber-600', border: 'border-amber-200', soft: 'bg-amber-50' },
+const ACCENT: Record<string, { text: string; bg: string; border: string; soft: string; softText: string }> = {
+  red: { text: 'text-red-600', bg: 'bg-red-600', border: 'border-red-200', soft: 'bg-red-50', softText: 'text-red-700' },
+  blue: { text: 'text-blue-600', bg: 'bg-blue-600', border: 'border-blue-200', soft: 'bg-blue-50', softText: 'text-blue-700' },
+  emerald: { text: 'text-emerald-700', bg: 'bg-emerald-600', border: 'border-emerald-200', soft: 'bg-emerald-50', softText: 'text-emerald-700' },
+  amber: { text: 'text-amber-700', bg: 'bg-amber-600', border: 'border-amber-200', soft: 'bg-amber-50', softText: 'text-amber-700' },
 };
 
 /** Footnote markers matching the superscripts written into `offer.problem`. */
@@ -155,6 +155,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {offer.gradedAreas && (
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container-md">
+            <p className={`text-xs font-bold uppercase tracking-widest ${a.text} mb-3`}>What we grade</p>
+            <h2 className="text-3xl font-black tracking-tight text-slate-900 mb-10">{offer.gradedAreas.length} areas, each graded A to F</h2>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 border border-slate-200">
+              {offer.gradedAreas.map((area, i) => (
+                <li key={area.name} className="bg-white p-6 flex gap-5">
+                  <span className={`text-2xl font-black tabular-nums w-8 shrink-0 ${a.text}`}>{i + 1}</span>
+                  <div>
+                    <h3 className="font-bold text-slate-900">{area.name}</h3>
+                    <p className="mt-1 text-slate-600 leading-relaxed">{area.question}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {/* Process */}
       <section className="py-16 md:py-20 bg-white">
         <div className="container-md">
@@ -163,7 +183,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {offer.process.map((step, i) => (
               <li key={step.title} className={`rounded-2xl border ${a.border} ${a.soft} p-6`}>
-                <span className={`text-xs font-black ${a.text}`}>0{i + 1}</span>
+                <span className={`text-xs font-black ${a.softText}`}>0{i + 1}</span>
                 <h3 className="mt-2 font-bold text-slate-900">{step.title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{step.desc}</p>
               </li>
@@ -196,7 +216,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div>
             <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4">Ready?</h2>
             <p className="text-lg text-slate-400 leading-relaxed mb-8">
-              {offer.timeline}. Fixed scope, fixed deliverable, and a fee agreed in writing before day one — so you know exactly what you get.
+              {offer.timeline}. Fixed scope, fixed deliverable, and a fee agreed in writing before day one, so you know exactly what you get.
             </p>
             <OfferCTA offer={offer} size="lg" />
             <div className="mt-12 border-t border-slate-800 pt-8">

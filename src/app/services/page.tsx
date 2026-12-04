@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import AnswerBlock from '@/components/AnswerBlock';
 import Button from '@/components/Button';
+import FaqSection from '@/components/FaqSection';
 import OfferCard from '@/components/OfferCard';
 import CTASection from '@/components/CTASection';
 import { OFFERS, COMPANY, offerCountWord, offerNameList } from '@/lib/constants';
@@ -13,8 +15,18 @@ export const metadata: Metadata = pageMeta({
 });
 
 const VERTICALS = [
-  { title: 'Law firms', desc: 'Personal injury and plaintiff firms. Search, site, and the first phone call — inside Florida Bar advertising rules.', href: '/services/law-firms' },
-  { title: 'Medical practices', desc: 'Chiropractic, imaging, hyperbaric, dental, orthopedic, wellness. Being found, being chosen, being booked — inside HIPAA boundaries.', href: '/services/medical' },
+  { title: 'Law firms', desc: 'Personal injury and plaintiff firms. Search, site, and the first phone call, all inside Florida Bar advertising rules.', href: '/services/law-firms' },
+  { title: 'Medical practices', desc: 'Chiropractic, imaging, hyperbaric, dental, orthopedic, wellness. Being found, being chosen, and being booked, all inside HIPAA boundaries.', href: '/services/medical' },
+];
+
+const SHORT_ANSWER = `Marketing Bull finds where a personal injury firm or medical practice is losing cases or patients, then builds the fix in one of ${offerCountWord()} fixed-scope engagements: ${offerNameList()}. Scope, fee and delivery date are agreed in writing before work starts.`;
+
+const FAQS = [
+  { q: 'What does Marketing Bull do?', a: SHORT_ANSWER },
+  { q: 'Who do you work with?', a: 'Personal injury and plaintiff law firms, and medical practices such as chiropractic, imaging, hyperbaric, dental, orthopedic and wellness clinics. Nothing outside law and medicine.' },
+  { q: 'How is pricing set?', a: 'Each engagement is scoped to your firm and quoted in writing before anything begins. Scope and fee are fixed once agreed, so neither moves mid-project.' },
+  { q: 'Do you require long-term contracts?', a: 'No. Builds are one-time, fixed-scope projects. Ongoing work, such as content or lead generation, runs monthly after a three-month minimum, then month to month with 30 days notice.' },
+  { q: 'Who owns what you build?', a: 'You do: the code, the domain, the accounts and the data. We build inside infrastructure you control.' },
 ];
 
 export default function ServicesPage() {
@@ -26,12 +38,18 @@ export default function ServicesPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400 mb-6">How we help</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] mb-6">Diagnose first. Then build one thing, well.</h1>
           <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
-            Every engagement starts with the same question — where, specifically, is this firm losing cases or patients? — and ends in one of four fixed-scope builds. No long-term contracts.
+            Every engagement starts with one question: where, specifically, is this firm losing cases or patients? It ends in one of four fixed-scope builds. No long-term contracts.
           </p>
           <div className="flex flex-row flex-wrap gap-3">
-            <Button variant="primary" size="lg" href="/free-consultation">Start a conversation</Button>
+            <Button variant="primary" size="lg" href="/free-consultation">Book a 20-minute call</Button>
             <Button variant="secondary" size="lg" href="/engagements">See the engagements</Button>
           </div>
+        </div>
+      </section>
+
+      <section className="pt-16 bg-slate-50">
+        <div className="container-md max-w-3xl">
+          <AnswerBlock question="What does Marketing Bull do?" answer={SHORT_ANSWER} className="bg-white" />
         </div>
       </section>
 
@@ -70,9 +88,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <FaqSection faqs={FAQS} />
+
       <CTASection
         title="Start with a conversation."
-        description="Twenty minutes about your firm or practice. We'll tell you where we'd look first — and whether we're the right people to look."
+        description="Twenty minutes about your firm or practice. We'll tell you where we'd look first, and whether we're the right people to look."
         primaryCTA={{ text: 'Book a conversation', href: '/free-consultation' }}
         secondaryCTA={{ text: 'Call 1-833-GET-BULL', href: `tel:${COMPANY.phoneE164}` }}
       />

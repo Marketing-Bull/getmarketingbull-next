@@ -4,6 +4,7 @@ import { breadcrumbSchema, personId } from '@/lib/schema';
 import { pageMeta } from '@/lib/metadata';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AnswerBlock from '@/components/AnswerBlock';
 import CTASection from '@/components/CTASection';
 import { POSTS, CATEGORY_COLORS } from '@/lib/blog';
 
@@ -36,6 +37,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt,
+    ...(post.answer ? { abstract: post.answer.a } : {}),
     datePublished: post.dateISO,
     dateModified: post.updatedISO ?? post.dateISO,
     // Posts have no opengraph-image of their own, so they share the site's.
@@ -88,6 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Content */}
       <section className="py-20 bg-white">
         <div className="container-md max-w-3xl">
+          {post.answer && <AnswerBlock question={post.answer.q} answer={post.answer.a} className="mb-12" />}
           <div className="prose-custom space-y-6">
             {post.content.map((section, i) => {
               if (section.type === 'h2') {
@@ -135,6 +138,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   </div>
                 );
               }
+              if (section.type === 'sources') {
+                return (
+                  <div key={i} className="mt-12 pt-6 border-t border-slate-100">
+                    <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-3">Sources</h2>
+                    <ul className="space-y-2 text-sm">
+                      {section.links?.map((l) => (
+                        <li key={l.url}>
+                          <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-red-600">{l.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              }
               if (section.type === 'callout') {
                 return (
                   <div key={i} className="my-10 p-6 bg-red-50 border border-red-100 rounded-2xl">
@@ -162,7 +179,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               href="/free-consultation"
               className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
             >
-              Start a conversation →
+              Book a 20-minute call →
             </Link>
           </div>
         </div>
@@ -193,7 +210,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <CTASection
         title="Ready to Put These Ideas to Work?"
         description="Twenty minutes about your firm or practice. We'll tell you where we'd look first."
-        primaryCTA={{ text: 'Start a conversation', href: '/free-consultation' }}
+        primaryCTA={{ text: 'Book a 20-minute call', href: '/free-consultation' }}
         secondaryCTA={{ text: 'Call 1-833-GET-BULL', href: `tel:${COMPANY.phoneE164}` }}
       />
     </>

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!cs) return {};
   return pageMeta({
     path: `/case-studies/${cs.slug}`,
-    title: `${cs.client} — Case Study`,
+    title: `${cs.client} case study`,
     description: cs.summary,
     article: { publishedTime: cs.published },
     ownOgImage: true,
@@ -76,6 +76,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 width={1200}
                 height={750}
                 decoding="async"
+                fetchPriority="high"
                 className="w-full h-auto group-hover:scale-[1.01] transition-transform duration-500"
               />
             </a>

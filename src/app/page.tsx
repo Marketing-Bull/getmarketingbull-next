@@ -4,19 +4,43 @@ import Button from '@/components/Button';
 import Reveal from '@/components/Reveal';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import CTASection from '@/components/CTASection';
+import FaqSection from '@/components/FaqSection';
 import { COMPANY, TESTIMONIALS, getOffer, type OfferSlug } from '@/lib/constants';
 import { pageMeta } from '@/lib/metadata';
 
 // Title and description come from the root layout's defaults.
 export const metadata: Metadata = pageMeta({ path: '/', ownOgImage: true });
 
-const CLIENTS = ['1-800-HURT-511', 'WeSueThem.com', 'Queens Hyperbaric', 'Metropolitan Orthopedics', 'Linder Diaz Law', '3D Dental', 'GreenBills'];
+const HOME_FAQS = [
+  {
+    q: 'What does Marketing Bull do?',
+    a: 'Marketing Bull is a senior growth consultancy in West Palm Beach, Florida, for personal injury law firms and medical practices. We find where a firm is losing cases or patients, build the system that fixes it, and stay accountable for the number it was meant to move.',
+  },
+  {
+    q: 'Where do most firms lose cases?',
+    a: 'In one of four places: getting found in search, getting in front of people ready to hire through paid ads, getting named when someone asks Google or an AI who is good, and getting signed when they call. The fastest return is usually intake: speed to lead, after-hours coverage and follow-up.',
+  },
+  {
+    q: 'Do you work inside Florida Bar advertising rules and HIPAA?',
+    a: 'Yes. We have spent a decade in legal and medical marketing, and law firm work is built inside Florida Bar advertising rules and medical work inside HIPAA boundaries.',
+  },
+  {
+    q: 'How does an engagement start?',
+    a: 'With a twenty-minute conversation about where you are and what has been tried. Then a scored diagnosis of where cases or patients are being lost, then a fixed-scope build with a defined deliverable and date. The fee is agreed in writing before anything begins.',
+  },
+  {
+    q: 'Who owns the website and accounts you build?',
+    a: 'You do. Your code, your domain, your accounts and your data live in infrastructure you control, so the relationship continues because it is working, not because leaving would mean starting over.',
+  },
+];
+
+const CLIENTS = ['WeSueThem.com', 'Queens Hyperbaric', 'Metropolitan Orthopedics', '3D Dental', 'GreenBills'];
 
 const PRINCIPLES = [
   {
     n: '01',
     title: 'Diagnose before prescribing',
-    body: 'Most firms don\'t have a marketing problem. They have a specific leak — in search, on the site, or at the phone — and the wrong fix is expensive. We find the leak first, with data, and tell you plainly if it isn\'t something we should be hired to fix.',
+    body: 'Most firms don\'t have a marketing problem. They have one specific leak, in search, on the site, or at the phone. The wrong fix is expensive. We find the leak first, with data, and tell you plainly if it isn\'t something we should be hired to fix.',
   },
   {
     n: '02',
@@ -26,21 +50,21 @@ const PRINCIPLES = [
   {
     n: '03',
     title: 'You own everything',
-    body: 'Your code, your domain, your accounts, your data. We build inside infrastructure you control, so the relationship continues because it\'s working — never because leaving would mean starting over.',
+    body: 'Your code, your domain, your accounts, your data. We build inside infrastructure you control, so you stay because it\'s working, not because leaving would mean starting over.',
   },
 ];
 
 const LENSES: { label: string; question: string; body: string; offer: OfferSlug }[] = [
   {
     label: 'Found',
-    question: 'When someone searches, are you there — and credible?',
+    question: 'When someone searches, are you there, and do you look credible?',
     body: 'Site speed, structure, and first impression decide whether a prospect calls you or the next result. We engineer the site as the front door it is.',
     offer: 'website-in-14-days',
   },
   {
     label: 'In front',
     question: 'When someone is ready to hire today, who is paying to be in front of them?',
-    body: 'Organic compounds, but slowly. Paid search and social buy placement in front of people already looking — and most firms run them blind, because the reporting stops at the click and the calls go uncounted. We run the campaigns, the pages behind them, and the tracking that ties a signed case back to the ad.',
+    body: 'Organic compounds, but slowly. Paid search and social put you in front of people already looking. Most firms run them blind, because the reporting stops at the click and nobody counts the calls. We run the campaigns, the pages behind them, and the tracking that ties a signed case back to the ad.',
     offer: 'lead-generation',
   },
   {
@@ -52,7 +76,7 @@ const LENSES: { label: string; question: string; body: string; offer: OfferSlug 
   {
     label: 'Signed',
     question: 'When they call, what actually happens?',
-    body: 'Speed-to-lead, after-hours coverage, qualification, follow-up. This is where most firms lose the cases they already paid to generate — and where the fix has the fastest return.',
+    body: 'Speed-to-lead, after-hours coverage, qualification, follow-up. This is where most firms lose the cases they already paid to generate. It\'s also where a fix pays back fastest.',
     offer: 'intake-gap-audit',
   },
 ];
@@ -60,7 +84,7 @@ const LENSES: { label: string; question: string; body: string; offer: OfferSlug 
 const WHO = [
   {
     title: 'Personal injury & plaintiff firms',
-    desc: 'A prospect calls three firms in ten minutes and signs with the one that answers. We build for that reality — fast sites, visible authority, and intake that responds — inside Florida Bar advertising rules.',
+    desc: 'A prospect calls three firms in ten minutes and signs with the one that answers. We build for that: fast sites, visible authority, and intake that answers, all inside Florida Bar advertising rules.',
     href: '/services/law-firms',
     cta: 'Law firms',
   },
@@ -73,16 +97,15 @@ const WHO = [
 ];
 
 const OUTCOMES = [
-  { n: '0 → 20', l: 'personal injury cases per month in twelve months, from a standing start', src: '1-800-HURT-511' },
-  { n: '30 days', l: 'to bring missed intake calls to zero after the call center and CRM went live', src: '1-800-HURT-511' },
-  { n: '30+', l: 'new patients per month for a specialty clinic that had an empty schedule', src: 'Queens Hyperbaric' },
+  { n: 'Opening day', l: 'Brand, a website that books consultations, listings and social channels, all live before a new surgical center saw its first patient', src: 'Metropolitan Orthopedics' },
+  { n: 'Full stack', l: 'Brand, website, local search, Google Ads and reviews for a specialty clinic patients had never searched for', src: 'Queens Hyperbaric' },
 ];
 
 const ENGAGEMENT = [
   { step: 'Conversation', desc: 'Twenty minutes. Where you are, what\'s been tried, what a good year looks like. We\'ll say whether we\'re the right fit.' },
   { step: 'Diagnosis', desc: 'A scored audit of where cases or patients are being lost, with a dollar figure on it. You get the findings whether or not you continue.' },
   { step: 'Build', desc: 'A fixed-scope engagement with a defined deliverable and delivery date. No long-term contracts, no scope drift.' },
-  { step: 'Compound', desc: 'Ongoing work — content, visibility, optimization — reported monthly against the numbers that matter: calls, consults, signed cases, booked patients.' },
+  { step: 'Compound', desc: 'Ongoing content, visibility, and optimization work, reported monthly against calls, consults, signed cases, and booked patients.' },
 ];
 
 export default function HomePage() {
@@ -98,17 +121,18 @@ export default function HomePage() {
               Growth consultancy · Law firms &amp; medical practices
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-black tracking-tight leading-[1.02] mb-8">
-              Growth, engineered for the firms that can&apos;t afford to guess.
+              Your next client is calling three firms. We make sure yours answers.
             </h1>
             <p className="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed mb-10">
               Marketing Bull is a senior consultancy in West Palm Beach. We find where a firm is losing cases or patients, build the system that fixes it, and stay accountable for the number it was meant to move.
             </p>
             <div className="flex flex-row flex-wrap gap-3">
-              <Button variant="primary" size="lg" href="/free-consultation">Start a conversation</Button>
+              <Button variant="primary" size="lg" href="/free-consultation">Book a 20-minute call</Button>
               <Button variant="secondary" size="lg" href="/pi-intake-scorecard">Score your intake (free)</Button>
             </div>
-            <p className="mt-6 text-sm">
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <a href="#approach" className="font-semibold text-slate-400 hover:text-white transition">How we work ↓</a>
+              <Link href="/ai-website-audit" className="font-semibold text-slate-400 hover:text-white transition">Built your site with AI? Audit it free →</Link>
             </p>
           </div>
         </div>
@@ -117,7 +141,7 @@ export default function HomePage() {
       {/* ── CLIENT STRIP ── */}
       <section className="bg-white border-b border-slate-100">
         <div className="container-md py-8 flex flex-col md:flex-row items-center gap-4 md:gap-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 shrink-0">Trusted by</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 shrink-0">Clients we&apos;ve worked with</p>
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-semibold text-slate-500">
             {CLIENTS.map((c) => <li key={c}>{c}</li>)}
           </ul>
@@ -135,7 +159,7 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-6 lg:col-start-7 flex items-end">
                 <p className="text-lg text-slate-600 leading-relaxed">
-                  We&apos;ve spent a decade inside legal and medical marketing — the bar rules, the HIPAA lines, what a slip-and-fall prospect does at nine on a Saturday night. Three principles govern every engagement.
+                  We&apos;ve spent a decade inside legal and medical marketing. We know the bar rules, the HIPAA lines, and what a slip-and-fall prospect does at nine on a Saturday night. Three principles govern every engagement.
                 </p>
               </div>
             </div>
@@ -161,7 +185,7 @@ export default function HomePage() {
             <div className="max-w-2xl mb-14">
               <p className="text-xs font-bold uppercase tracking-widest text-red-400 mb-3">Where we look</p>
               <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4">A case is lost in one of four places.</h2>
-              <p className="text-lg text-slate-400 leading-relaxed">Every diagnosis starts with the same four questions. The answers tell us what to build — and, just as often, what not to.</p>
+              <p className="text-lg text-slate-400 leading-relaxed">Every diagnosis starts with the same four questions. The answers tell us what to build, and just as often what not to.</p>
             </div>
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
@@ -179,6 +203,11 @@ export default function HomePage() {
                     {l.offer === 'intake-gap-audit' && (
                       <Link href="/pi-intake-scorecard" className="mt-2 text-sm font-semibold text-slate-400 hover:text-red-400 transition">
                         Or score your own intake first →
+                      </Link>
+                    )}
+                    {l.offer === 'website-in-14-days' && (
+                      <Link href="/ai-website-audit" className="mt-2 text-sm font-semibold text-slate-400 hover:text-red-400 transition">
+                        Built your site with AI? Audit it free →
                       </Link>
                     )}
                   </div>
@@ -217,10 +246,10 @@ export default function HomePage() {
       <section className="py-20 md:py-28 bg-slate-50 border-y border-slate-100">
         <div className="container-md">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3">Selected outcomes</p>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-12">Measured in cases and patients, not impressions.</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3">Selected work</p>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-12">Systems built end to end, not campaigns rented.</h2>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {OUTCOMES.map((o, i) => (
               <Reveal key={o.l} delay={i * 100}>
                 <div className="h-full rounded-2xl bg-white border border-slate-200 p-8">
@@ -250,7 +279,7 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-6 lg:col-start-7 flex items-end">
                 <p className="text-lg text-slate-600 leading-relaxed">
-                  Every engagement is fixed in scope, with a defined deliverable and date. We scope it to your firm and put the fee in writing before anything begins — <Link href="/engagements" className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-red-600">here is how each one works</Link> — so nothing moves once we start.
+                  Every engagement is fixed in scope, with a defined deliverable and date. We scope it to your firm and put the fee in writing before anything begins, so nothing moves once we start. <Link href="/engagements" className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-red-600">Here&apos;s how each one works</Link>.
                 </p>
               </div>
             </div>
@@ -285,9 +314,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FaqSection faqs={HOME_FAQS} />
+
       <CTASection
         title="Start with a conversation."
-        description="Twenty minutes about your firm. We'll tell you where we'd look first — and whether we're the right people to look."
+        description="Twenty minutes about your firm. We'll tell you where we'd look first, and whether we're the right people to look."
         primaryCTA={{ text: 'Book a conversation', href: '/free-consultation' }}
         secondaryCTA={{ text: 'Call 1-833-GET-BULL', href: `tel:${COMPANY.phoneE164}` }}
       />
