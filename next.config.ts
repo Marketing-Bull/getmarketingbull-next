@@ -79,8 +79,8 @@ const CSP = [
   ['font-src', "'self'", 'data:', ...toolbar('https://assets.vercel.com')],
   ['connect-src', "'self'", ...GOOGLE_ANALYTICS, 'https://challenges.cloudflare.com', 'https://va.vercel-scripts.com', AHREFS, ...toolbar('wss://ws-us3.pusher.com')],
   // Contact page map, Turnstile, GTM's <noscript> iframe if a container is ever set, and the
-  // GoHighLevel booking calendar on /free-consultation (GHL_BOOKING_URL).
-  ['frame-src', 'https://maps.google.com', 'https://api.leadconnectorhq.com', 'https://link.msgsndr.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
+  // Calendly booking page on /free-consultation (BOOKING_URL).
+  ['frame-src', 'https://maps.google.com', 'https://calendly.com', 'https://www.google.com', 'https://challenges.cloudflare.com', 'https://www.googletagmanager.com', ...toolbar()],
   ['object-src', "'none'"],
   ['base-uri', "'self'"],
   ['form-action', "'self'"],
