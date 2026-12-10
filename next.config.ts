@@ -18,6 +18,11 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: '/services/medical-services', destination: '/services/medical' },
   { source: '/services/services-law-firms', destination: '/services/law-firms' },
 
+  // WordPress category archives Google still has
+  { source: '/category/industry/legal', destination: '/services/law-firms' },
+  { source: '/category/industry/medical', destination: '/services/medical' },
+  { source: '/category/:path*', destination: '/blog' },
+
   // Team member pages (WordPress CPT, not in sitemap but indexed)
   { source: '/team-member/:slug', destination: '/about-us' },
 

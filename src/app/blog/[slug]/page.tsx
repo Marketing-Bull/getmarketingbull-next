@@ -157,10 +157,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <div key={i} className="my-10 p-6 bg-red-50 border border-red-100 rounded-2xl">
                     <p className="text-slate-700 leading-relaxed">{section.text}</p>
                     <Link
-                      href="/products/intake-gap-audit"
+                      href={section.link?.href ?? '/products/intake-gap-audit'}
                       className="inline-flex items-center gap-2 mt-4 bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      About the Intake Gap Audit →
+                      {section.link?.label ?? 'About the Intake Gap Audit →'}
                     </Link>
                   </div>
                 );
@@ -190,7 +190,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container-md max-w-5xl">
           <h2 className="text-xl font-black tracking-tight text-slate-900 mb-8">More from the Blog</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {POSTS.filter((p) => p.slug !== slug).slice(0, 3).map((related) => (
+            {POSTS.filter((p) => p.slug !== slug)
+              .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+              .slice(0, 3)
+              .map((related) => (
               <Link
                 key={related.slug}
                 href={`/blog/${related.slug}`}
