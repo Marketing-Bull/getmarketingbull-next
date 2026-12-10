@@ -35,6 +35,8 @@ interface Section {
   /** For 'sources': each cited study, linked. Every figure in a post should trace to one. */
   links?: { label: string; url: string }[];
   stats?: { value: string; label: string }[];
+  /** For 'callout': where its button goes. Defaults to the Intake Gap Audit. */
+  link?: { href: string; label: string };
 }
 
 export const POSTS: BlogPost[] = [
@@ -192,7 +194,7 @@ export const POSTS: BlogPost[] = [
         'Accessibility scan run; alt text, contrast and form labels fixed',
         'Analytics and call tracking live before the first ad dollar is spent',
       ]},
-      { type: 'callout', text: "The AI did the part that looks like work. The part that protects your license and your inbox is still yours. If you'd rather hand it off, Marketing Bull launches law firm sites on a fixed scope and a fixed date, and you own everything we build." },
+      { type: 'callout', text: "The AI did the part that looks like work. The part that protects your license and your inbox is still yours. Start by seeing what Google and ChatGPT get from your site today: the free AI Website Audit checks your live homepage and writes a prompt you paste back into your builder to fix what it finds. If you'd rather hand it off, Marketing Bull launches law firm sites on a fixed scope and a fixed date, and you own everything we build.", link: { href: '/ai-website-audit', label: 'Run the free AI Website Audit →' } },
       { type: 'h3', text: 'Sources' },
       { type: 'ul', items: [
         'Vercel documentation, Hobby plan: non-commercial use only',
@@ -568,6 +570,7 @@ export const POSTS: BlogPost[] = [
       ]},
       { type: 'h2', text: 'Why it matters more in personal injury' },
       { type: 'p', text: 'A PI prospect is hurt, stressed, and calling several firms in a row. The first firm that answers with competence and empathy usually signs the case. That is not a marketing problem; it is an operations problem, and it is fixable in a week.' },
+      { type: 'callout', text: 'Want to know where your own firm stands first? The free Law Firm Intake Audit Scorecard is 19 questions on after-hours coverage, speed to lead, follow-up, Spanish intake and lead tracking. You score it yourself, and the key tells you whether to tune, fix or get an outside measurement.', link: { href: '/pi-intake-scorecard', label: 'Get the free scorecard →' } },
       { type: 'h2', text: 'Three fixes that work' },
       { type: 'ol', items: [
         'Route website inquiries to a phone. Configure text-message notifications for every form fill so a human sees it within a minute, not at the end of the day.',
