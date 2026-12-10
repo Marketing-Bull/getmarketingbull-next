@@ -2,7 +2,7 @@
 
 ## Project
 
-Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with two API routes (`/api/lead`, `/api/site-audit`). One Neon Postgres table, `site_audits`, logs every AI Website Audit run (`lib/auditLog.ts`); nothing else is stored.
+Marketing website for Marketing Bull, LLC — a content-driven Next.js App Router site with API routes `/api/lead`, `/api/site-audit` and `/api/site-audit/export`. One Neon Postgres table, `site_audits`, logs every AI Website Audit run (`lib/auditLog.ts`); nothing else is stored.
 
 ## Stack
 
@@ -29,6 +29,7 @@ src/
     free-consultation/   consult form; reads ?product= (dynamic)
     get-started/         same page, static: the A2P SMS opt-in URL registered with TCR (no redirect)
     api/lead/route.ts    lead endpoint: validate → webhook and/or Resend email
+    api/site-audit/export/ CSV of live audit runs from site_audits for a Google Sheet's IMPORTDATA; 404 unless ?key= matches AUDIT_EXPORT_KEY
     api/site-audit/      fetches a visitor's URL server-side (SSRF-guarded: public IPs only, redirects re-checked) for the AI Website Audit; scans its own scripts for secret keys (previews only) and asks PageSpeed for the mobile score
     websites/            gallery of every site we have built, from PORTFOLIO in lib/portfolio.ts
     resources/           free downloads from RESOURCES in lib/resources.ts; files in public/resources/
