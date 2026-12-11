@@ -13,11 +13,20 @@ Audits lawyer marketing against Rules Regulating The Florida Bar, Subchapter 4-7
 
 ## Step 0 — Freshness check (every run)
 
-Rules and fees change. Before auditing, fetch and skim these two official pages for revision dates or changes vs. this skill:
+Rules and fees change. Before auditing, fetch and skim these official pages for revision dates or changes vs. this skill:
+- https://www.floridabar.org/rules/rrtfb/ (open the current Chapter 4 PDF and read the amendment note under each rule in 4-7.11 to 4-7.23)
 - https://www.floridabar.org/ethics/etad/checklist-websites-sm-video-sharing/
 - https://www.floridabar.org/ethics/etad/advertising-filing-requirements/
 
-Baseline this skill was built on (verified Oct 2026): checklists revised Aug 21, 2023 (website page updated Jul 2026); filing fee **$250 timely / $750 late**; online filing via MyFloridaBar portal since Jul 2026. Last 4-7 rule amendments: 4-7.19/4-7.20 (eff. Jul 14, 2025 — fee adjustment authority, legal-aid exemption); 4-7.15 comment (Oct 2024); 4-7.12/.13/.14/.18/.22 (Aug 21, 2023 — "clear and conspicuous" standard). If anything newer appears, note it at the top of the report and apply it.
+Baseline this skill was built on (verified December 11, 2026 against Chapter 4 as amended through October 22, 2026): checklists revised Aug 21, 2023 (website page updated Jul 2026); filing fee **$250 timely / $750 late**; online filing via MyFloridaBar portal since Jul 2026.
+
+Rule amendments, newest first:
+- **4-7.20(i), effective October 22, 2026 (SC2025-1178).** Sponsored search engine results that include no images, audio or video other than the content Rule 4-7.16 allows are exempt from filing. A plain text Google or Bing search ad is no longer filed. The Bar's filing requirements page (last modified Jul 2026) did not list this exemption yet when this skill was checked, so cite the rule itself.
+- 4-7.19 and 4-7.20, effective Jul 14, 2025: fee adjustment authority and the legal aid exemption.
+- 4-7.15 comment, Oct 2024.
+- 4-7.12, 4-7.13, 4-7.14, 4-7.18 and 4-7.22, effective Aug 21, 2023: the "clear and conspicuous" standard.
+
+If anything newer appears, note it at the top of the report and apply it.
 
 ## Step 1 — Classify the piece (determines filing duty)
 
@@ -26,7 +35,8 @@ Baseline this skill was built on (verified Oct 2026): checklists revised Aug 21,
 | Firm's own website, pop-ups on it | **No** (4-7.20(g)) | Must still meet ALL substantive rules 4-7.12–4-7.17, 4-7.21 |
 | Firm's own organic social pages / video channels | No | Same substantive rules |
 | Sponsored / boosted / promoted posts | **Yes** | |
-| Print, billboard, TV, radio, banner/display, PPC ads | **Yes**, 20+ days before first use | Unless content is ONLY 4-7.16 "safe harbor/tombstone" info |
+| Sponsored search results (Google or Bing text ads) | **No** (4-7.20(i), effective Oct 22, 2026) | Only if the ad has no images, audio or video beyond 4-7.16 content. Image, video or call-out assets that go beyond 4-7.16 mean it has to be filed. Substantive rules still apply |
+| Print, billboard, TV, radio, banner/display ads, Performance Max and other image or video ads | **Yes**, 20+ days before first use | Unless content is ONLY 4-7.16 "safe harbor/tombstone" info |
 | Direct mail / direct email (unsolicited) | **Always yes**, 20+ days before use | Plus 4-7.18(b) requirements — no tombstone exemption |
 | Letterhead, business cards | No | Unless used in direct mail or reproduced in an ad |
 | Newsletters | First issue yes | Later issues only if promo content changes |
@@ -47,6 +57,37 @@ A whole website can't be filed; a specific page/statement can be filed voluntari
 - Mobile render — disclosures must still be clear and conspicuous
 
 **Print / PPC / social ads** — read the image/PDF; capture every word, image, and voiceover script.
+
+### Website audit, start to finish
+
+Use this when the job is "audit our website" or "find the violations on this site."
+
+1. **Build the page list.** Fetch `/sitemap.xml` (follow a sitemap index if there is one) and add every link in the header and footer menus. Add the landing pages the firm sends ad traffic to, and the Spanish or other language versions. If there is no sitemap, follow internal links two levels deep from the homepage.
+2. **Fetch each page two ways.** Read the raw HTML for the title, meta description, OG tags, image alt text, schema and hidden text. Then read the rendered page, mobile size if you can, for what a visitor sees, including pop-ups, chat widgets and review widgets that load by script.
+3. **Audit sitewide elements once.** Header, footer, sticky bars, pop-ups, chat or intake bots, review widgets, author boxes and the schema that repeats on every page. Report each sitewide problem once, with the list of pages it appears on.
+4. **Run the phrase scan below** on every page's visible text and hidden fields. A hit is a lead to check, not a finding. Read it in context and decide with Step 3.
+5. **Walk the Step 3 checklist page by page.** Start with the pages most likely to break a rule: home, results or verdicts, testimonials and reviews, about and attorney bios, practice area pages, and city or location pages.
+6. **Check facts outside the site.** Confirm board certifications and bar status in the Florida Bar member directory, awards on the awarding organization's own site, and office addresses against the firm's Google Business Profile.
+7. **Write the report** in the Step 4 format.
+
+**Phrase scan.** Search case-insensitively for these and check each hit against the rule shown.
+
+| Look for | Check against |
+|---|---|
+| guarantee, we will win, we win, we'll get you, get you the money, maximum compensation, compensation you deserve | 4-7.13(b)(1) predictions |
+| best, top, #1, number one, leading, premier, elite, second to none, finest, most experienced, unmatched | 4-7.13(b)(3) unverifiable claims |
+| million, recovered, verdict, settlement, a dollar sign followed by a number | 4-7.13(b)(2) past results |
+| testimonial, review, stars, what our clients say | 4-7.13(b)(9) testimonial disclaimer |
+| Florida Bar approved, approved by the Florida Bar, bar approved | 4-7.13(b)(10) |
+| Judge, Justice, Senator, Representative, Ret. before a name | 4-7.13(b)(11) titles |
+| pit bull, shark, bulldog, fight dirty | 4-7.13(b)(8) tactics |
+| expert, specialist, specialize, expertise | 4-7.14(a)(5) and (6) |
+| board certified, certified | 4-7.14(a)(4) |
+| no fee, no recovery, don't pay unless, free unless | 4-7.14(a)(7) cost disclosure |
+| award, rated, Super Lawyers, Best Lawyers, top 100, 10.0 | 4-7.14(a)(3) awards |
+| gift card, giveaway, enter to win, paid for your review | 4-7.15(d) incentives |
+| offices in, serving, near me, on pages for cities with no office | 4-7.12(a)(2) and 4-7.13(a)(3) office location |
+| your case may be referred, referral | 4-7.12(b) referral statement |
 
 ## Step 3 — Audit checklist (rule by rule)
 
@@ -159,6 +200,7 @@ Quote the offending text exactly. Give a drop-in rewrite, not just "remove."
 - Report states it is a compliance review, not legal advice or Bar approval
 
 ## Sources
+- Rules Regulating The Florida Bar, current Chapter 4: https://www.floridabar.org/rules/rrtfb/
 - Website/social checklist: https://www.floridabar.org/ethics/etad/checklist-websites-sm-video-sharing/
 - Print/TV/radio/sponsored checklist: https://www.floridabar.org/ethics/etad/quick-reference-checklist-print-internet-sponsored-social-media-not-targeted-tv-radio-ads/
 - Filing requirements & exemptions: https://www.floridabar.org/ethics/etad/advertising-filing-requirements/
