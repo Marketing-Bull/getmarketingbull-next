@@ -5,7 +5,8 @@ import { COMPANY } from '@/lib/constants';
 import { APPS, ARCHIVE, AUDITED, FACT_LABELS, PORTFOLIO, PORTFOLIO_CATEGORIES, type FactLabel } from '@/lib/portfolio';
 import { pageMeta } from '@/lib/metadata';
 import ZoomImage from '@/components/ZoomImage';
-import { breadcrumbSchema, portfolioSchema } from '@/lib/schema';
+import { AppVideoPlayer, AppVideoScenes } from '@/components/AppVideo';
+import { appVideoSchema, breadcrumbSchema, portfolioSchema } from '@/lib/schema';
 
 export const metadata: Metadata = pageMeta({
   path: '/websites',
@@ -39,6 +40,7 @@ export default function WebsitesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema(PORTFOLIO)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appVideoSchema(APPS)) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -171,7 +173,7 @@ export default function WebsitesPage() {
         <div className="container-md">
           <p className="text-xs font-bold uppercase tracking-widest text-red-400 mb-3">Apps</p>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-4">Apps we&apos;ve built.</h2>
-          <p className="text-slate-400 max-w-2xl leading-relaxed mb-10">Web apps and native apps for iPhone, iPad and Mac. Most are open source.</p>
+          <p className="text-slate-400 max-w-2xl leading-relaxed mb-10">Web apps and native apps for iPhone, iPad and Mac. Some are open source, and the newest come with a short demo video.</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {APPS.map((a) => (
               <article key={a.slug} id={a.slug} className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900 overflow-hidden scroll-mt-32">
@@ -191,7 +193,13 @@ export default function WebsitesPage() {
                     ) : (
                       <ZoomImage src={a.image.src} alt={alt} width={a.image.width} height={a.image.height} className={cls} buttonClassName={box} />
                     );
-                  })() : (
+                  })() : a.video ? (
+                    <AppVideoPlayer
+                      name={a.name}
+                      video={a.video}
+                      className="h-[90%] w-auto aspect-[9/16] rounded-2xl border-[5px] border-slate-950 bg-slate-950 shadow-2xl"
+                    />
+                  ) : (
                     <div className="text-center px-6">
                       <p className="text-3xl md:text-4xl font-black tracking-tight">{a.name}</p>
                       <p className="mt-2 text-sm text-slate-400">{a.platform}</p>
@@ -235,6 +243,19 @@ export default function WebsitesPage() {
                       </li>
                     ))}
                   </ul>
+                  {a.video && (a.image ? (
+                    // The screenshot holds the picture spot, so the demo video sits here beside its scene list.
+                    <div className="mt-6 flex gap-5 items-start">
+                      <AppVideoPlayer
+                        name={a.name}
+                        video={a.video}
+                        className="w-28 sm:w-32 shrink-0 aspect-[9/16] rounded-xl border border-slate-800 bg-slate-950"
+                      />
+                      <AppVideoScenes name={a.name} video={a.video} className="pt-1" />
+                    </div>
+                  ) : (
+                    <AppVideoScenes name={a.name} video={a.video} className="mt-6" />
+                  ))}
                   <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                     {a.url && (
                       <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-red-400 transition">Open the app ↗</a>
