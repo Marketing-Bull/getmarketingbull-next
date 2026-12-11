@@ -105,7 +105,10 @@ export const RESOURCES: Resource[] = [
       'Have your attorneys review every script, text and email against your state\'s bar rules before your team uses it.',
       'Build the follow-up sequence as a GoHighLevel workflow, or in your own CRM.',
     ],
-    links: [{ label: 'Download the SOP (.md)', href: '/resources/pi-intake-sop.md', note: 'Free, no email needed' }],
+    links: [
+      { label: 'Download the SOP (.md)', href: '/resources/pi-intake-sop.md', note: 'Free, no email needed' },
+      { label: 'See the sample funnel', href: '/pi-intake-funnel', note: 'Every stage from ad to signed retainer' },
+    ],
     caveat:
       'A template, not legal advice. Your attorneys approve every script and decide which cases the firm accepts.',
     updated: '2026-12-10',

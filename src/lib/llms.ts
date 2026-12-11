@@ -2,6 +2,7 @@ import { COMPANY, IMPROVEMENT_LOOP, OFFERS, WAYS_TO_WORK } from './constants';
 import { CASE_STUDIES } from './caseStudies';
 import { POSTS, type BlogPost } from './blog';
 import { RESOURCES } from './resources';
+import { PI_FUNNEL_SHORT_ANSWER, PI_FUNNEL_STAGES } from './funnel';
 
 /**
  * Plain-text Markdown views of the site for AI assistants and crawlers (llmstxt.org format).
@@ -45,8 +46,12 @@ export function llmsIndex(): string {
     'Two ways to work with us:',
     ...WAYS_TO_WORK.map((w) => `- ${w.label}: ${w.desc} (${w.links.map((l) => `[${l.label}](${url(l.href)})`).join(', ')})`),
     '',
+    '## Sample personal injury intake funnel, ad to signed retainer',
+    ...PI_FUNNEL_STAGES.map((f, i) => `${i + 1}. ${f.stage} (${f.owner}): ${f.what} Measure: ${f.measure}`),
+    '',
     '## Free tools',
     ...RESOURCES.map((r) => `- [${r.name}](${url(r.links[0]?.href.startsWith('/') ? r.links[0].href : '/resources')}): ${r.summary}`),
+    `- [Sample Personal Injury Intake Funnel](${url('/pi-intake-funnel')}): ${PI_FUNNEL_SHORT_ANSWER}`,
     `- [Law Firm Intake Audit Scorecard](${url('/pi-intake-scorecard')}): 19 questions a personal injury firm scores itself on after-hours coverage, speed to lead, follow-up, Spanish intake and lead tracking.`,
     '',
     '## Engagements',
