@@ -225,15 +225,20 @@ export default function WebsitesPage() {
                     <span className="rounded-full border border-slate-700 px-2.5 py-0.5 font-semibold text-slate-300">{a.platform}</span>
                     <span className={`rounded-full px-2.5 py-0.5 font-semibold ${a.status === 'Live' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}`}>{a.status}</span>
                   </div>
-                  <h3 className="mt-4 text-2xl font-black tracking-tight">
-                    {a.page ? (
-                      <Link href={a.page} className="hover:text-red-400 transition">{a.name}</Link>
-                    ) : a.url ? (
-                      <a href={a.url} target="_blank" rel="noopener noreferrer" className="hover:text-red-400 transition">{a.name}</a>
-                    ) : (
-                      a.name
+                  <div className="mt-4 flex items-center gap-4">
+                    {a.icon && (
+                      <img src={a.icon.src} alt={a.icon.alt} width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-[22%] border border-slate-800" />
                     )}
-                  </h3>
+                    <h3 className="text-2xl font-black tracking-tight">
+                      {a.page ? (
+                        <Link href={a.page} className="hover:text-red-400 transition">{a.name}</Link>
+                      ) : a.url ? (
+                        <a href={a.url} target="_blank" rel="noopener noreferrer" className="hover:text-red-400 transition">{a.name}</a>
+                      ) : (
+                        a.name
+                      )}
+                    </h3>
+                  </div>
                   <p className="mt-3 text-slate-300 leading-relaxed">{a.what}</p>
                   <ul className="mt-5 space-y-2.5">
                     {a.facts.map((f) => (
@@ -256,6 +261,67 @@ export default function WebsitesPage() {
                   ) : (
                     <AppVideoScenes name={a.name} video={a.video} className="mt-6" />
                   ))}
+                  {a.build && (
+                    <details className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-300">
+                      <summary className="cursor-pointer font-semibold text-white">For developers and AI agents</summary>
+                      <dl className="mt-4 space-y-4">
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Source</dt>
+                          <dd className="mt-1">{a.repo ? <a href={a.repo} target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-red-400">{a.repo.replace('https://github.com/', 'github.com/')}</a> : a.build.source}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Stack</dt>
+                          <dd className="mt-1">{a.stack}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Repository layout</dt>
+                          <dd className="mt-1">
+                            <ul className="space-y-1.5">
+                              {a.build.layout.map((l) => (
+                                <li key={l.path}><code className="text-white">{l.path}</code> {l.what}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Run it</dt>
+                          <dd className="mt-1">
+                            <ul className="space-y-1.5">
+                              {a.build.run.map((r) => <li key={r}>{r}</li>)}
+                            </ul>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Where it stands</dt>
+                          <dd className="mt-1">
+                            <ul className="space-y-1.5">
+                              {a.build.status.map((st) => <li key={st}>{st}</li>)}
+                            </ul>
+                          </dd>
+                        </div>
+                        {a.brand && (
+                          <div>
+                            <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">Brand</dt>
+                            <dd className="mt-1">
+                              <p>{a.brand.mark}</p>
+                              <ul className="mt-2 flex flex-wrap gap-2">
+                                {a.brand.colors.map((c) => (
+                                  <li key={c.hex} className="flex items-center gap-2 rounded-full border border-slate-800 px-2.5 py-1 text-xs" title={c.use}>
+                                    <span className="h-3 w-3 rounded-full border border-slate-700" style={{ backgroundColor: c.hex }} aria-hidden="true" />
+                                    {c.name} <code>{c.hex}</code>
+                                  </li>
+                                ))}
+                              </ul>
+                            </dd>
+                          </div>
+                        )}
+                        <div>
+                          <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">License</dt>
+                          <dd className="mt-1">{a.build.license}</dd>
+                        </div>
+                      </dl>
+                    </details>
+                  )}
                   <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                     {a.url && (
                       <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-red-400 transition">Open the app ↗</a>
