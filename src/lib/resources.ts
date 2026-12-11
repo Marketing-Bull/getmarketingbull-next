@@ -60,7 +60,8 @@ export const RESOURCES: Resource[] = [
     audience: 'Florida law firms, and the marketers and agencies who write their ads.',
     coversLabel: 'What it checks',
     covers: [
-      'Whether the piece has to be filed with the Bar, and whether it qualifies for the "tombstone" exemption',
+      'Whether the piece has to be filed with the Bar, including the October 22, 2026 exemption for plain text search ads',
+      'A full website audit: the page list from your sitemap, a scan for risky phrases, and sitewide items like footers, pop-ups and review widgets',
       'Required content: the responsible lawyer or firm, a bona fide office location, referral disclosures, every language used',
       'Guarantees and predictions ("we’ll get you the compensation you deserve")',
       'Past results, testimonials and review widgets, and the disclaimer each one needs',
@@ -73,7 +74,7 @@ export const RESOURCES: Resource[] = [
     howTo: [
       'Download the zip and upload it in the Claude app under Settings → Capabilities → Skills, or copy the fl-bar-ad-audit folder into .claude/skills/ for Claude Code.',
       'Ask Claude to audit a site or ad, e.g. "Audit examplelawfirm.com for Florida Bar compliance."',
-      'Each run starts by checking the Bar’s checklist pages for rule changes since the skill was written.',
+      'Each run starts by checking the current rules and the Bar’s checklist pages for changes since the skill was last updated.',
     ],
     links: [
       { label: 'Download the skill (.zip)', href: '/resources/fl-bar-ad-audit.zip', note: 'For the Claude app or Claude Code' },
@@ -81,7 +82,7 @@ export const RESOURCES: Resource[] = [
     ],
     caveat:
       'A compliance review that flags risk. It is not legal advice and not Florida Bar approval; the responsible Florida Bar member signs off on every ad.',
-    updated: '2026-10-24',
+    updated: '2026-12-11',
   },
   {
     slug: 'pi-intake-sop',
