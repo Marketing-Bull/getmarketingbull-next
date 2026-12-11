@@ -84,6 +84,33 @@ export const RESOURCES: Resource[] = [
     updated: '2026-10-24',
   },
   {
+    slug: 'pi-intake-sop',
+    name: 'Personal Injury Intake SOP and GHL Follow-Up Sequence',
+    kind: 'Free template',
+    summary:
+      'The intake playbook we use with personal injury firms: call scripts, a scored qualification framework, same-call sign-on steps, objection handling, and a 14-day GoHighLevel follow-up sequence of calls, texts, voicemails and emails.',
+    audience: 'Personal injury firms and the intake managers who train their teams.',
+    coversLabel: 'What it covers',
+    covers: [
+      'Inbound and outbound call scripts, with GoHighLevel merge fields',
+      'Qualification questions on injury, liability, timing and insurance, with a pass, hold or sign score',
+      'Same-call sign-on steps and the retainer handoff',
+      'Answers to the common objections, such as "I want to think about it" and "how much will this cost"',
+      'A day-by-day follow-up sequence from Day 0 to Day 13 across calls, texts, voicemail and email',
+      'CRM entries, QA scorecards and a troubleshooting guide',
+    ],
+    output: 'One Markdown file you can edit, print or paste into your CRM and training docs.',
+    howTo: [
+      'Download the file and replace every [BRACKETED] field with your firm\'s details.',
+      'Have your attorneys review every script, text and email against your state\'s bar rules before your team uses it.',
+      'Build the follow-up sequence as a GoHighLevel workflow, or in your own CRM.',
+    ],
+    links: [{ label: 'Download the SOP (.md)', href: '/resources/pi-intake-sop.md', note: 'Free, no email needed' }],
+    caveat:
+      'A template, not legal advice. Your attorneys approve every script and decide which cases the firm accepts.',
+    updated: '2026-12-10',
+  },
+  {
     slug: 'markdown-editor',
     name: 'Markdown Editor',
     kind: 'Open source (MIT)',
