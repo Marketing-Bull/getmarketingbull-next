@@ -11,11 +11,11 @@
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-D5G7PCS5K0';
 
 /**
- * GoHighLevel booking widget URL for the 20-minute call, e.g.
- * https://api.leadconnectorhq.com/widget/booking/<calendarId>. Empty: /free-consultation
- * shows the request form instead. Its origin must be in frame-src (next.config.ts).
+ * Calendly page for the 20-minute call, embedded on /free-consultation. Public, like the GA id.
+ * NEXT_PUBLIC_BOOKING_URL overrides it; set it to a single space to show the request form instead.
+ * Its origin must be in frame-src (next.config.ts).
  */
-export const GHL_BOOKING_URL = process.env.NEXT_PUBLIC_GHL_BOOKING_URL || '';
+export const BOOKING_URL = (process.env.NEXT_PUBLIC_BOOKING_URL ?? 'https://calendly.com/getmarketingbull/20-minute-call').trim();
 
 /** Ahrefs Web Analytics site key. Public: it ships in every page, like the GA id. */
 export const AHREFS_ANALYTICS_KEY = '6woMTP64U6laeFae0BJsHQ';
