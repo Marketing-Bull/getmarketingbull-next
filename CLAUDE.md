@@ -6,7 +6,7 @@ Marketing website for Marketing Bull, LLC — a content-driven Next.js App Route
 
 ## Stack
 
-Next.js 16, React 19, TypeScript 5.9 (`"type": "module"`), Tailwind CSS v4 via `@tailwindcss/postcss` (CSS-first; theme lives in `src/app/globals.css`). Deployed on Vercel (project `getmarketingbull-next`).
+Next.js 16, React 19, TypeScript 7 (`"type": "module"`; no `baseUrl` in tsconfig, TS 7 removed it), Tailwind CSS v4 via `@tailwindcss/postcss` (CSS-first; theme lives in `src/app/globals.css`). Deployed on Vercel (project `getmarketingbull-next`).
 
 ## Commands
 
