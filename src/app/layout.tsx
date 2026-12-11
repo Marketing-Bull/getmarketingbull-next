@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { GoogleTagManager } from '@next/third-parties/google';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import CallTracking from '@/components/CallTracking';
 import DeferredAnalytics from '@/components/DeferredAnalytics';
@@ -122,6 +123,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`,
         <Footer />
         <CallTracking />
         <DeferredAnalytics />
+        <SpeedInsights />
       </body>
       {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
     </html>
