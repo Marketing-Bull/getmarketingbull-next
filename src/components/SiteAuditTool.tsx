@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { reportLeadConversion } from '@/lib/conversions';
-import { AUDIT_FINISH_PRODUCT, COMPANY } from '@/lib/constants';
+import { AUDIT_FINISH_PRODUCT, COMPANY, SMS_CONSENT_LABEL } from '@/lib/constants';
 import { INDUSTRIES, SEVERITY_ORDER, auditSummary, buildAuditReport, buildFixPrompt, type AuditResult, type Industry, type Severity } from '@/lib/siteAudit';
 import Button from './Button';
 import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
@@ -18,7 +18,9 @@ import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
  *    sales sees what the visitor saw. On success: GA4 `generate_lead` (form_name ai_website_audit).
  * The gate is a UI gate: the findings are already in the browser. That is fine for a lead magnet.
  * Unlocking is remembered per browser, so a re-audit after fixes isn't gated again.
- * The form asks for name, email and mobile phone. The type of business is detected by the audit
+ * The form asks for name, email and mobile phone, with the optional SMS consent box (unchecked, the
+ * registered SMS_CONSENT_LABEL word for word) that every form collecting a phone number carries.
+ * The type of business is detected by the audit
  * (result.industry), and the finished report (buildAuditReport) goes with the lead to be saved in GHL.
  */
 
@@ -385,7 +387,7 @@ function IndustrySelect({ id, value, onChange }: { id: string; value: Industry; 
 }
 
 function UnlockForm({ result, industry, onUnlocked }: { result: AuditResult; industry: Industry; onUnlocked: () => void }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', hp: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', hp: '', smsConsent: false });
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -393,7 +395,8 @@ function UnlockForm({ result, industry, onUnlocked }: { result: AuditResult; ind
   const [turnstileReset, setTurnstileReset] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const set = (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const set = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -428,6 +431,7 @@ function UnlockForm({ result, industry, onUnlocked }: { result: AuditResult; ind
           name: form.name,
           email: form.email,
           phone: form.phone,
+          smsConsent: form.smsConsent,
           website: result.finalUrl,
           message: `Industry (detected): ${industry}\n\n${auditSummary(result)}`,
           report: buildAuditReport(result),
@@ -481,6 +485,11 @@ function UnlockForm({ result, industry, onUnlocked }: { result: AuditResult; ind
           <label htmlFor="aa-hp">Leave blank</label>
           <input id="aa-hp" type="text" name="hp" tabIndex={-1} autoComplete="off" value={form.hp} onChange={set} />
         </div>
+        {/* SMS opt-in: optional, never pre-checked, and the label must match SMS_CONSENT_LABEL exactly (A2P/TCR). */}
+        <div className="sm:col-span-2 flex items-start gap-3">
+          <input type="checkbox" name="smsConsent" id="aa-smsConsent" checked={form.smsConsent} onChange={set} className="mt-0.5 accent-red-600" />
+          <label htmlFor="aa-smsConsent" className="text-xs text-slate-600 leading-relaxed">{SMS_CONSENT_LABEL}</label>
+        </div>
         <div className="sm:col-span-2 space-y-4">
           <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
           {status === 'error' && <p className="text-sm text-red-600 font-medium" role="alert">{error}</p>}
@@ -488,7 +497,7 @@ function UnlockForm({ result, industry, onUnlocked }: { result: AuditResult; ind
             {status === 'sending' ? 'Unlocking…' : 'Show me the fix prompt'}
           </Button>
           <p className="text-xs text-slate-500 leading-relaxed">
-            The prompt appears right here. We may call or email you about your results.{' '}
+            The prompt appears right here. We may call or email you about your results. SMS consent is optional and not a condition of purchase.{' '}
             <Link href="/privacy-policy" className="underline hover:text-slate-900">Privacy Policy</Link> ·{' '}
             <Link href="/terms-of-service" className="underline hover:text-slate-900">Terms of Service</Link>
           </p>
@@ -512,7 +521,7 @@ const FINISH_STEPS = [
  */
 function FinishForMe({ result }: { result: AuditResult }) {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', hp: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', hp: '', smsConsent: false });
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -520,7 +529,8 @@ function FinishForMe({ result }: { result: AuditResult }) {
   const [turnstileReset, setTurnstileReset] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const set = (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const set = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -547,6 +557,7 @@ function FinishForMe({ result }: { result: AuditResult }) {
           name: form.name,
           email: form.email,
           phone: form.phone,
+          smsConsent: form.smsConsent,
           website: result.finalUrl,
           product: FINISH_PRODUCT,
           message: `Asked us to finish, secure and publish this site.\n\n${auditSummary(result)}`,
@@ -628,6 +639,11 @@ function FinishForMe({ result }: { result: AuditResult }) {
             <label htmlFor="af-hp">Leave blank</label>
             <input id="af-hp" type="text" name="hp" tabIndex={-1} autoComplete="off" value={form.hp} onChange={set} />
           </div>
+          {/* SMS opt-in: optional, never pre-checked, and the label must match SMS_CONSENT_LABEL exactly (A2P/TCR). */}
+          <div className="sm:col-span-3 flex items-start gap-3">
+            <input type="checkbox" name="smsConsent" id="af-smsConsent" checked={form.smsConsent} onChange={set} className="mt-0.5 accent-red-500" />
+            <label htmlFor="af-smsConsent" className="text-xs text-slate-400 leading-relaxed">{SMS_CONSENT_LABEL}</label>
+          </div>
           <div className="sm:col-span-3 space-y-4">
             <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
             {status === 'error' && <p className="text-sm text-red-400 font-medium" role="alert">{error}</p>}
@@ -635,7 +651,7 @@ function FinishForMe({ result }: { result: AuditResult }) {
               {status === 'sending' ? 'Sending…' : 'Send my site and this report'}
             </Button>
             <p className="text-xs text-slate-400 leading-relaxed">
-              We send your report with the request and reply by email.{' '}
+              We send your report with the request and reply by email. SMS consent is optional and not a condition of purchase.{' '}
               <Link href="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link> ·{' '}
               <Link href="/terms-of-service" className="underline hover:text-white">Terms of Service</Link>
             </p>
