@@ -1,0 +1,95 @@
+import { COMPANY, IMPROVEMENT_LOOP, OFFERS, WAYS_TO_WORK } from './constants';
+import { CASE_STUDIES } from './caseStudies';
+import { POSTS, type BlogPost } from './blog';
+import { RESOURCES } from './resources';
+
+/**
+ * Plain-text Markdown views of the site for AI assistants and crawlers (llmstxt.org format).
+ * /llms.txt is the map: what the company does and where each page is. /llms-full.txt adds
+ * every blog post in full. Both are built from the same data as the pages, so they never
+ * say something the site does not.
+ */
+const url = (path: string) => `${COMPANY.website}${path}`;
+
+const STATIC_PAGES: { path: string; name: string; note: string }[] = [
+  { path: '/services/law-firms', name: 'Law firms', note: 'Marketing and intake work for personal injury firms' },
+  { path: '/services/medical', name: 'Medical practices', note: 'Patient acquisition for medical practices' },
+  { path: '/services/intake-optimization', name: 'Intake optimization', note: 'How a firm answers, qualifies and follows up with new leads' },
+  { path: '/engagements', name: 'Engagements', note: 'Every fixed-scope engagement; fees are quoted per firm' },
+  { path: '/case-studies', name: 'Case studies', note: 'Work for clients, with what was built' },
+  { path: '/websites', name: "Websites we've built", note: 'Every client site, with facts read from the live site' },
+  { path: '/about-us', name: 'About', note: 'Who runs Marketing Bull' },
+  { path: '/contact-us', name: 'Contact', note: `${COMPANY.phone}, ${COMPANY.email}` },
+  { path: '/free-consultation', name: 'Book a call', note: 'A 20-minute consultation' },
+];
+
+/** Every study cited in a blog post, once each, in the order first cited. */
+function citedSources(): { label: string; url: string }[] {
+  const seen = new Map<string, { label: string; url: string }>();
+  for (const p of POSTS) for (const s of p.content) if (s.type === 'sources') for (const l of s.links ?? []) if (!seen.has(l.url)) seen.set(l.url, l);
+  return [...seen.values()];
+}
+
+export function llmsIndex(): string {
+  const lines = [
+    `# ${COMPANY.name}`,
+    '',
+    `> ${COMPANY.tagline} Based in ${COMPANY.city}, Florida. Marketing Bull finds where a personal injury firm or medical practice loses cases or patients, then builds the fix in a fixed-scope engagement with the scope, fee and date agreed in writing before work starts.`,
+    '',
+    `Contact: ${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.address}`,
+    '',
+    '## Websites that keep getting better',
+    'Marketing Bull builds websites for law firms and medical practices that keep improving after launch, on a loop:',
+    ...IMPROVEMENT_LOOP.map((s, i) => `${i + 1}. ${s.step}: ${s.desc}`),
+    '',
+    'Two ways to work with us:',
+    ...WAYS_TO_WORK.map((w) => `- ${w.label}: ${w.desc} (${w.links.map((l) => `[${l.label}](${url(l.href)})`).join(', ')})`),
+    '',
+    '## Free tools',
+    ...RESOURCES.map((r) => `- [${r.name}](${url(r.links[0]?.href.startsWith('/') ? r.links[0].href : '/resources')}): ${r.summary}`),
+    `- [Law Firm Intake Audit Scorecard](${url('/pi-intake-scorecard')}): 19 questions a personal injury firm scores itself on after-hours coverage, speed to lead, follow-up, Spanish intake and lead tracking.`,
+    '',
+    '## Engagements',
+    ...OFFERS.map((o) => `- [${o.name}](${url(`/products/${o.slug}`)}): ${o.metaDescription ?? o.short}`),
+    '',
+    ...OFFERS.flatMap((o) => [`### What ${o.name} includes`, ...o.includes.map((i) => `- ${i}`), `Terms: ${o.terms}`, `Timeline: ${o.timeline}`, '']),
+    '## Pages',
+    ...STATIC_PAGES.map((p) => `- [${p.name}](${url(p.path)}): ${p.note}`),
+    '',
+    '## Articles',
+    ...POSTS.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.metaDescription ?? p.excerpt}`),
+    '',
+    '## Case studies',
+    ...CASE_STUDIES.map((c) => `- [${c.client}](${url(`/case-studies/${c.slug}`)}): ${c.summary}`),
+    '',
+    '## Sources we cite',
+    'Every figure in our articles links to the study it comes from:',
+    ...citedSources().map((l) => `- [${l.label}](${l.url})`),
+    '',
+    '## Optional',
+    `- [All articles in full](${url('/llms-full.txt')}): every article above as plain Markdown`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
+function postMarkdown(p: BlogPost): string {
+  const out = [`# ${p.title}`, '', `Source: ${url(`/blog/${p.slug}`)}`, `${p.date} · ${p.category}`, ''];
+  if (p.answer) out.push(`**${p.answer.q}**`, '', p.answer.a, '');
+  for (const s of p.content) {
+    if (s.type === 'h2') out.push(`## ${s.text}`, '');
+    else if (s.type === 'h3') out.push(`### ${s.text}`, '');
+    else if (s.type === 'p' || s.type === 'callout') out.push(s.text ?? '', '');
+    else if (s.type === 'ul') out.push(...(s.items ?? []).map((i) => `- ${i}`), '');
+    else if (s.type === 'ol') out.push(...(s.items ?? []).map((i, n) => `${n + 1}. ${i}`), '');
+    else if (s.type === 'stat-row') out.push(...(s.stats ?? []).map((st) => `- ${st.value}: ${st.label}`), '');
+    else if (s.type === 'sources') out.push('Sources:', ...(s.links ?? []).map((l) => `- [${l.label}](${l.url})`), '');
+  }
+  return out.join('\n');
+}
+
+export function llmsFull(): string {
+  return [llmsIndex(), ...POSTS.map(postMarkdown)].join('\n\n---\n\n');
+}
+
+export const TEXT_HEADERS = { 'Content-Type': 'text/plain; charset=utf-8' };

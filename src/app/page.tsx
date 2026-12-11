@@ -5,7 +5,7 @@ import Reveal from '@/components/Reveal';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import CTASection from '@/components/CTASection';
 import FaqSection from '@/components/FaqSection';
-import { COMPANY, TESTIMONIALS, getOffer, type OfferSlug } from '@/lib/constants';
+import { COMPANY, IMPROVEMENT_LOOP, TESTIMONIALS, WAYS_TO_WORK, getOffer, type OfferSlug } from '@/lib/constants';
 import { pageMeta } from '@/lib/metadata';
 
 // Title and description come from the root layout's defaults.
@@ -15,6 +15,10 @@ const HOME_FAQS = [
   {
     q: 'What does Marketing Bull do?',
     a: 'Marketing Bull is a senior growth consultancy in West Palm Beach, Florida, for personal injury law firms and medical practices. We find where a firm is losing cases or patients, build the system that fixes it, and stay accountable for the number it was meant to move.',
+  },
+  {
+    q: 'Can I improve my website with AI myself?',
+    a: 'Yes. The free AI Website Audit scores a site built with Lovable, Bolt, v0 or a similar tool and writes the prompt to paste back into the builder to fix what it finds. If you would rather not do it yourself, we build the site in 14 days and then publish, fix and report on it every month.',
   },
   {
     q: 'Where do most firms lose cases?',
@@ -97,8 +101,8 @@ const WHO = [
 ];
 
 const OUTCOMES = [
-  { n: 'Opening day', l: 'Brand, a website that books consultations, listings and social channels, all live before a new surgical center saw its first patient', src: 'Metropolitan Orthopedics' },
-  { n: 'Full stack', l: 'Brand, website, local search, Google Ads and reviews for a specialty clinic patients had never searched for', src: 'Queens Hyperbaric' },
+  { n: 'Opening day', l: 'Brand, a website that books consultations, listings and social channels, all live before a new surgical center saw its first patient', src: 'Metropolitan Orthopedics', href: '/case-studies/metropolitan-orthopedics' },
+  { n: 'Full stack', l: 'Brand, website, local search, Google Ads and reviews for a specialty clinic patients had never searched for', src: 'Queens Hyperbaric', href: '/case-studies/queens-hyperbaric' },
 ];
 
 const ENGAGEMENT = [
@@ -255,7 +259,7 @@ export default function HomePage() {
                 <div className="h-full rounded-2xl bg-white border border-slate-200 p-8">
                   <p className="text-5xl font-black tracking-tight text-slate-900">{o.n}</p>
                   <p className="mt-3 text-slate-700 leading-relaxed">{o.l}</p>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-slate-500">{o.src}</p>
+                  <Link href={o.href} className="mt-4 inline-block text-xs font-semibold uppercase tracking-widest text-slate-500 hover:text-red-600 transition">{o.src} →</Link>
                 </div>
               </Reveal>
             ))}
@@ -267,6 +271,50 @@ export default function HomePage() {
       </section>
 
       <TestimonialCarousel testimonials={TESTIMONIALS} />
+
+      {/* ── IMPROVEMENT LOOP ── */}
+      <section id="keeps-improving" className="py-20 md:py-28 bg-slate-950 text-white">
+        <div className="container-md">
+          <Reveal>
+            <p className="text-xs font-bold uppercase tracking-widest text-red-400 mb-3">After launch</p>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight max-w-3xl">A website that keeps getting better.</h2>
+            <p className="mt-6 text-lg text-slate-300 leading-relaxed max-w-3xl">
+              Most firm websites are at their best the day they launch. We build sites that run on a loop: measure what visitors and AI assistants do, fix what loses calls, publish what is missing, then measure again.
+            </p>
+          </Reveal>
+          <ol className="mt-14 grid grid-cols-1 md:grid-cols-4 gap-6">
+            {IMPROVEMENT_LOOP.map((s, i) => (
+              <Reveal as="li" key={s.step} delay={i * 100} className="h-full border-t-2 border-red-500 pt-6">
+                <span className="text-xs font-black text-red-400">0{i + 1}</span>
+                <h3 className="mt-2 text-lg font-black tracking-tight">{s.step}</h3>
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">{s.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {WAYS_TO_WORK.map((w, i) => (
+              <Reveal key={w.label} delay={i * 100}>
+                <div className="h-full rounded-2xl border border-slate-800 bg-slate-900 p-8">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{w.label}</p>
+                  <h3 className="mt-2 text-2xl font-black tracking-tight">{w.title}</h3>
+                  <p className="mt-3 text-slate-300 leading-relaxed">{w.desc}</p>
+                  <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                    {w.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-sm font-semibold text-white underline decoration-slate-600 underline-offset-4 hover:decoration-red-500">{l.label} →</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-slate-400 max-w-3xl">
+            This site runs the same loop, and it is built for AI assistants as much as people: every study we cite links to its source, and a plain-text map of the site sits at <a href="/llms.txt" className="text-slate-200 underline underline-offset-4">/llms.txt</a>.
+          </p>
+        </div>
+      </section>
+
 
       {/* ── ENGAGEMENT ── */}
       <section className="py-20 md:py-28 bg-white">
