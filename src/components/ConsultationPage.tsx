@@ -24,6 +24,8 @@ const WHAT_TO_EXPECT = [
 /**
  * `calendar` swaps the request form for the Calendly booking page, when BOOKING_URL is set and no
  * offer is being asked about. /get-started never passes it: the A2P opt-in page must show the form.
+ * The calendar always links to /free-consultation?form=1, which shows the form instead, so a
+ * Calendly event that is switched off or broken never leaves a visitor with no way to book.
  */
 export default function ConsultationPage({ offer, source, calendar = false }: { offer?: Offer; source: string; calendar?: boolean }) {
   const showCalendar = calendar && !offer && Boolean(BOOKING_URL);
@@ -85,8 +87,13 @@ export default function ConsultationPage({ offer, source, calendar = false }: { 
                       className="w-full h-[760px] border-0"
                       loading="eager"
                     />
-                    <p className="mt-4 text-xs text-slate-500 text-center">
-                      No time works? Call <a href={`tel:${COMPANY.phoneE164}`} className="font-semibold text-red-600">{COMPANY.phone}</a> or email{' '}
+                    <p className="mt-4 text-sm text-slate-600 text-center">
+                      Calendar not loading, or no time works?{' '}
+                      <a href="/free-consultation?form=1" className="font-semibold text-red-600 hover:underline">Send a request instead</a>
+                      {' '}and we&apos;ll reply with two times.
+                    </p>
+                    <p className="mt-2 text-xs text-slate-500 text-center">
+                      Or call <a href={`tel:${COMPANY.phoneE164}`} className="font-semibold text-red-600">{COMPANY.phone}</a> or email{' '}
                       <a href={`mailto:${COMPANY.email}`} className="font-semibold text-slate-700">{COMPANY.email}</a>.
                     </p>
                   </>
