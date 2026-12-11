@@ -609,7 +609,8 @@ export const ARCHIVE: ArchivedSite[] = [
 
 /**
  * Apps we have built, shown under "Apps we've built" on /websites. Facts come from each
- * repository's README and code as of 2026-10-24; native apps that
+ * repository's README and code as of 2026-10-24 (Kids Activities Helper, EMS Workout App and
+ * Calisthenics App as of 2026-12-11); native apps that
  * are not in a public store link to their source instead of a live URL.
  */
 export interface AppProject {
@@ -637,6 +638,11 @@ export interface AppProject {
   image?: { src: string; width: number; height: number; frame: 'phone' | 'desktop' };
   /** Up to 3 extra screenshots, shown as thumbnails under the main image on /websites. */
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string }[];
+  /** A short vertical (9:16) demo video, served from public/work/apps/videos/ (720x1280 H.264,
+   *  poster 360x640). It takes the picture's place when the app has no screenshot. `scenes` is what
+   *  the video shows, in order, written from its on-screen text, so readers and crawlers that
+   *  cannot watch it get the same content (it also feeds the VideoObject markup and /llms.txt). */
+  video?: { src: string; poster: string; seconds: number; uploaded: string; scenes: string[] };
 }
 
 export const APPS: AppProject[] = [
@@ -742,6 +748,20 @@ export const APPS: AppProject[] = [
       { src: '/work/apps/story-spark/mobile-home.webp', width: 540, height: 1169, alt: 'Story Spark home screen on a phone' },
       { src: '/work/apps/story-spark/mobile-reading.webp', width: 540, height: 1169, alt: 'Story Spark reading screen on a phone' },
     ],
+    video: {
+      src: '/work/apps/videos/story-spark.mp4',
+      poster: '/work/apps/videos/story-spark.webp',
+      seconds: 24,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Your kid can read the words…" over the opening of a story, The dragon who stole lunch.',
+        '"Reading turns into a little adventure": the Story Spark home screen.',
+        '"Short stories, then 4 clue checks": a question about why the dragon took the sandwich, with three answers.',
+        '"It highlights the clue": the paragraph that holds the answer lights up.',
+        '"See which skills to practice next": the grown-up table of results by skill, first try and with help.',
+        'End card: Story Spark, short reading adventures for kids that play in the browser.',
+      ],
+    },
   },
   {
     slug: 'dino-defenders',
@@ -763,6 +783,104 @@ export const APPS: AppProject[] = [
       { src: '/work/apps/dino-defenders/mobile-board.webp', width: 540, height: 1169, alt: 'Dino Defenders game board on a phone' },
       { src: '/work/apps/dino-defenders/mobile-question.webp', width: 540, height: 1169, alt: 'Dino Defenders question on a phone' },
     ],
+    video: {
+      src: '/work/apps/videos/dino-defenders.mp4',
+      poster: '/work/apps/videos/dino-defenders.webp',
+      seconds: 23,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Does your kid groan at times tables?" over 7 × 8 = ?',
+        '"Every right answer earns gems": a multiplication question with four answers.',
+        '"Gems build dinos that guard the eggs": the jungle board with dino defenders on the path.',
+        '"Stuck? The hint shows why": 5 × 3 drawn as five groups of three.',
+        '"Not into dinos? Unicorns or robots": the same game with the unicorn theme.',
+        'End card: Dino Defenders, times tables practice in the browser with no sign-up.',
+      ],
+    },
+  },
+  {
+    slug: 'kids-activities-helper',
+    name: 'Kids Activities Helper',
+    url: 'https://kids-activity-picker-sigma.vercel.app/',
+    platform: 'Browser app, phone and iPad first',
+    status: 'Live',
+    launched: '2026',
+    what: 'Kids pick the weekend plan from real places and events around Palm Beach Gardens.',
+    facts: [
+      '40 places with drive time and cost, filtered by free, rainy day or under 15 minutes.',
+      'Events read from town, library and venue calendars, with new ones every Monday.',
+      'Everything the kids pick lands in one family plan.',
+    ],
+    stack: 'HTML and JavaScript · Python calendar feeds on GitHub Actions',
+    video: {
+      src: '/work/apps/videos/kids-activities-helper.mp4',
+      poster: '/work/apps/videos/kids-activities-helper.webp',
+      seconds: 25,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Parents, stop googling this" over a search box.',
+        '"Let your kids plan it instead": the app asks what we are doing this weekend in Palm Beach Gardens.',
+        '"One tap and it\'s in the plan": DuBois Park Lagoon is stamped into the family plan.',
+        '"Filter by free, rainy day or under 15 min": the Places to go filters.',
+        '"New events every Monday": the weekend page again.',
+        'End card: Kids Activities Helper, Palm Beach Gardens and around, plays in the browser.',
+      ],
+    },
+  },
+  {
+    slug: 'ems-workout-app',
+    name: 'EMS Workout App',
+    platform: 'Browser app, phone',
+    status: 'Prototype',
+    launched: '2026',
+    what: 'A guided session player for people who own an EMS suit and train without a trainer.',
+    facts: [
+      'Counts the 4-second squeeze and 4-second release out loud, with a timer bar.',
+      'A 3D body lights up the muscle pads working in each move.',
+      'Sessions stop at 20 minutes, and a safety check comes before the first one.',
+    ],
+    stack: 'HTML and JavaScript · three.js, ElevenLabs voice',
+    video: {
+      src: '/work/apps/videos/ems.mp4',
+      poster: '/work/apps/videos/ems.webp',
+      seconds: 22,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Got an EMS suit, but no trainer?" over a 3D figure doing a squat.',
+        '"It times every impulse": a countdown during a 4-second squeeze.',
+        '"The body lights up the pads that are working": chest, arms and legs glow.',
+        '"Always 20 minutes or less": the whole workout, every time.',
+        '"Safety first": check with your doctor before using EMS if you have a pacemaker or implanted device, are pregnant, or have epilepsy or seizures.',
+        'End card: EMS session player, guided EMS sessions for training on your own.',
+      ],
+    },
+  },
+  {
+    slug: 'calisthenics-app',
+    name: 'Calisthenics App',
+    platform: 'Browser prototype, phone app planned',
+    status: 'Prototype',
+    launched: '2026',
+    what: 'A free home workout coach for squats, push-ups and pull-ups.',
+    facts: [
+      'Shows each move first, phase by phase, with the working muscles lit.',
+      'A hands-free workout with a voice coach and a rest timer.',
+      'A camera rep check that runs on the phone is in testing.',
+    ],
+    stack: 'JavaScript and canvas · MediaPipe Pose, ElevenLabs voice',
+    video: {
+      src: '/work/apps/videos/calisthenics.mp4',
+      poster: '/work/apps/videos/calisthenics.webp',
+      seconds: 22,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Want to work out at home, but no idea where to start?"',
+        '"It shows you the move first": the bottom of a squat, thighs level with the floor, chest up.',
+        '"Then hit start": today\'s home workout.',
+        '"So you can put the phone down": a pull-up with the spoken cue "Drive elbows down to your ribs."',
+        'End card: Learn the moves, a free guided home workout coach for squats, push-ups and pull-ups.',
+      ],
+    },
   },
 ];
 

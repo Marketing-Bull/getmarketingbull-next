@@ -3,6 +3,7 @@ import { CASE_STUDIES } from './caseStudies';
 import { POSTS, type BlogPost } from './blog';
 import { RESOURCES } from './resources';
 import { PI_FUNNEL_SHORT_ANSWER, PI_FUNNEL_STAGES } from './funnel';
+import { APPS } from './portfolio';
 
 /**
  * Plain-text Markdown views of the site for AI assistants and crawlers (llmstxt.org format).
@@ -18,7 +19,7 @@ const STATIC_PAGES: { path: string; name: string; note: string }[] = [
   { path: '/services/intake-optimization', name: 'Intake optimization', note: 'How a firm answers, qualifies and follows up with new leads' },
   { path: '/engagements', name: 'Engagements', note: 'Every fixed-scope engagement; fees are quoted per firm' },
   { path: '/case-studies', name: 'Case studies', note: 'Work for clients, with what was built' },
-  { path: '/websites', name: "Websites we've built", note: 'Every client site, with facts read from the live site' },
+  { path: '/websites', name: "Websites we've built", note: 'Every client site, with facts read from the live site, and the apps we have built, with demo videos' },
   { path: '/about-us', name: 'About', note: 'Who runs Marketing Bull' },
   { path: '/contact-us', name: 'Contact', note: `${COMPANY.phone}, ${COMPANY.email}` },
   { path: '/free-consultation', name: 'Book a call', note: 'A 20-minute consultation' },
@@ -63,6 +64,12 @@ export function llmsIndex(): string {
     '',
     '## Articles',
     ...POSTS.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.metaDescription ?? p.excerpt}`),
+    '',
+    "## Apps we've built",
+    ...APPS.flatMap((a) => [
+      `- [${a.name}](${a.url ?? url(a.page ?? `/websites#${a.slug}`)}): ${a.what} ${a.platform}. Status: ${a.status}.`,
+      ...(a.video ? [`  - [${a.video.seconds}-second demo video](${url(a.video.src)}). What it shows: ${a.video.scenes.join(' ')}`] : []),
+    ]),
     '',
     '## Case studies',
     ...CASE_STUDIES.map((c) => `- [${c.client}](${url(`/case-studies/${c.slug}`)}): ${c.summary}`),

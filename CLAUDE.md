@@ -48,6 +48,7 @@ src/
     auditLog.ts          logAudit()/markAuditLead(): one row per audit run in Neon's site_audits (site, score, findings, error; no visitor details), marked when that site's audit becomes a lead; off when AUDIT_DATABASE_URL is unset
     blog.ts              POSTS (hardcoded)
     portfolio.ts         PORTFOLIO: the client sites on /websites, facts read from each live site (no traffic or rankings)
+                         APPS: the apps on /websites; an app's optional `video` (9:16 MP4 + poster in public/work/apps/videos/, scene list from its on-screen text) renders through components/AppVideo.tsx, adds VideoObject markup and is listed in /llms.txt
     resources.ts         RESOURCES: /resources entries; skills are copied from the private claude-skills repo
     siteAudit.ts         auditSite() checks + buildFixPrompt(): pure, shared by api/site-audit and SiteAuditTool; also returns the five category scores and the preview (crawler text, Google listing, PageSpeed phone screenshot) the report shows; detectIndustry() guesses law firm or medical practice from the page (the form does not ask), and buildAuditReport() is the finished audit as Markdown, downloadable and sent to /api/lead as `report`, which saves it as a note on the GHL contact
     appPages.ts          APP_PAGES: /recoup and /keyvault content, read from each app's README and source
