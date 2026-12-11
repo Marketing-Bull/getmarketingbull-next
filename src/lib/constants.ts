@@ -11,11 +11,11 @@
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-D5G7PCS5K0';
 
 /**
- * GoHighLevel booking widget URL for the 20-minute call, e.g.
- * https://api.leadconnectorhq.com/widget/booking/<calendarId>. Empty: /free-consultation
- * shows the request form instead. Its origin must be in frame-src (next.config.ts).
+ * Calendly page for the 20-minute call, embedded on /free-consultation. Public, like the GA id.
+ * NEXT_PUBLIC_BOOKING_URL overrides it; set it to a single space to show the request form instead.
+ * Its origin must be in frame-src (next.config.ts).
  */
-export const GHL_BOOKING_URL = process.env.NEXT_PUBLIC_GHL_BOOKING_URL || '';
+export const BOOKING_URL = (process.env.NEXT_PUBLIC_BOOKING_URL ?? 'https://calendly.com/getmarketingbull/20-minute-call').trim();
 
 /** Ahrefs Web Analytics site key. Public: it ships in every page, like the GA id. */
 export const AHREFS_ANALYTICS_KEY = '6woMTP64U6laeFae0BJsHQ';
@@ -416,3 +416,37 @@ export const AUDIT_FINISH_PRODUCT = 'Finish my AI-built site';
 export function getOffer(slug: string): Offer | undefined {
   return OFFERS.find((o) => o.slug === slug);
 }
+
+/**
+ * How a site we build keeps improving after launch. Each step restates what the Website in
+ * 14 Days and AI Content & Search Engine offers above already include; change those first.
+ * Shown on the home page and in /llms.txt.
+ */
+export const IMPROVEMENT_LOOP: { step: string; desc: string }[] = [
+  { step: 'Measure', desc: 'Every site we build ships with tracking set up, is submitted to Google Search Console, and sends its leads to your CRM, so each change has a number to move.' },
+  { step: 'Find', desc: 'Each month we read where you rank in Google, where ChatGPT, Perplexity, Gemini and AI Overviews mention you, and which pages bring calls.' },
+  { step: 'Fix and publish', desc: 'New pages go up every week and fixes ship as reviewed code changes. Nothing goes live until someone at your firm approves it.' },
+  { step: 'Repeat', desc: 'Each quarter we drop the topics that did not move calls or rankings and plan the next 90 days.' },
+];
+
+/** The two ways to work with us, in the words the founder uses: tinker with AI, or done for you. */
+export const WAYS_TO_WORK: { label: string; title: string; desc: string; links: { href: string; label: string }[] }[] = [
+  {
+    label: 'Do it yourself',
+    title: 'Tinker with AI.',
+    desc: 'Our free tools score your website and your intake. The AI Website Audit also writes the prompt you paste back into Lovable, Bolt or v0 to fix what it finds.',
+    links: [
+      { href: '/ai-website-audit', label: 'Run the AI Website Audit' },
+      { href: '/pi-intake-scorecard', label: 'Score your intake' },
+    ],
+  },
+  {
+    label: 'Done for you',
+    title: 'Or we get it done.',
+    desc: 'We build the site in 14 days, then run the loop for you every month: new pages, fixes, and a report on rankings, AI mentions and calls.',
+    links: [
+      { href: '/products/website-in-14-days', label: 'Website in 14 Days' },
+      { href: '/products/ai-content-engine', label: 'AI Content & Search Engine' },
+    ],
+  },
+];

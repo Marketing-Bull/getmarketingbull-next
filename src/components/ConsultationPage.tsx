@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
-import { COMPANY, GHL_BOOKING_URL, type Offer } from '@/lib/constants';
+import { COMPANY, BOOKING_URL, type Offer } from '@/lib/constants';
 import { pageMeta } from '@/lib/metadata';
 
 /**
@@ -22,11 +22,11 @@ const WHAT_TO_EXPECT = [
 ];
 
 /**
- * `calendar` swaps the request form for the GHL booking widget, when GHL_BOOKING_URL is set and no
+ * `calendar` swaps the request form for the Calendly booking page, when BOOKING_URL is set and no
  * offer is being asked about. /get-started never passes it: the A2P opt-in page must show the form.
  */
 export default function ConsultationPage({ offer, source, calendar = false }: { offer?: Offer; source: string; calendar?: boolean }) {
-  const showCalendar = calendar && !offer && Boolean(GHL_BOOKING_URL);
+  const showCalendar = calendar && !offer && Boolean(BOOKING_URL);
   return (
     <>
       <section className="relative bg-slate-950 text-white overflow-hidden">
@@ -78,9 +78,9 @@ export default function ConsultationPage({ offer, source, calendar = false }: { 
                 {showCalendar ? (
                   <>
                     <h2 className="text-2xl font-black tracking-tight text-slate-900 mb-1">Pick a time</h2>
-                    <p className="text-slate-500 mb-5 text-sm">Twenty minutes by phone. Your confirmation arrives by email as soon as you book.</p>
+                    <p className="text-slate-500 mb-5 text-sm">Twenty minutes by phone or video. Your confirmation arrives by email as soon as you book.</p>
                     <iframe
-                      src={GHL_BOOKING_URL}
+                      src={`${BOOKING_URL}?hide_gdpr_banner=1&embed_type=Inline&embed_domain=getmarketingbull.com`}
                       title="Book a 20-minute call with Marketing Bull"
                       className="w-full h-[760px] border-0"
                       loading="eager"

@@ -609,7 +609,8 @@ export const ARCHIVE: ArchivedSite[] = [
 
 /**
  * Apps we have built, shown under "Apps we've built" on /websites. Facts come from each
- * repository's README and code as of 2026-10-24; native apps that
+ * repository's README and code as of 2026-10-24 (Kids Activities Helper, EMS Coach and
+ * Calisthenics as of 2026-12-11); native apps that
  * are not in a public store link to their source instead of a live URL.
  */
 export interface AppProject {
@@ -637,6 +638,28 @@ export interface AppProject {
   image?: { src: string; width: number; height: number; frame: 'phone' | 'desktop' };
   /** Up to 3 extra screenshots, shown as thumbnails under the main image on /websites. */
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string }[];
+  /** A short vertical (9:16) demo video, served from public/work/apps/videos/ (720x1280 H.264,
+   *  poster 360x640). It takes the picture's place when the app has no screenshot. `scenes` is what
+   *  the video shows, in order, written from its on-screen text, so readers and crawlers that
+   *  cannot watch it get the same content (it also feeds the VideoObject markup and /llms.txt). */
+  video?: { src: string; poster: string; seconds: number; uploaded: string; scenes: string[] };
+  /** The app's own icon, square, from its repository's brand folder (192x192 WebP in public/work/apps/icons/). */
+  icon?: { src: string; alt: string };
+  /** Brand name and colours from the app's brand guide, for anyone (or any agent) building on it. */
+  brand?: { mark: string; colors: { name: string; hex: string; use: string }[] };
+  /**
+   * What a developer or an AI agent needs to judge the app as a starting point for a build: where the
+   * code lives, how it is laid out, how to run it, where it stands and under what license. Shown in a
+   * "For developers and AI agents" panel on /websites and listed in /llms.txt.
+   */
+  build?: {
+    /** Who can read the source. A private repository is not linked; visitors ask for access instead. */
+    source: string;
+    layout: { path: string; what: string }[];
+    run: string[];
+    status: string[];
+    license: string;
+  };
 }
 
 export const APPS: AppProject[] = [
@@ -742,6 +765,20 @@ export const APPS: AppProject[] = [
       { src: '/work/apps/story-spark/mobile-home.webp', width: 540, height: 1169, alt: 'Story Spark home screen on a phone' },
       { src: '/work/apps/story-spark/mobile-reading.webp', width: 540, height: 1169, alt: 'Story Spark reading screen on a phone' },
     ],
+    video: {
+      src: '/work/apps/videos/story-spark.mp4',
+      poster: '/work/apps/videos/story-spark.webp',
+      seconds: 24,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Your kid can read the words…" over the opening of a story, The dragon who stole lunch.',
+        '"Reading turns into a little adventure": the Story Spark home screen.',
+        '"Short stories, then 4 clue checks": a question about why the dragon took the sandwich, with three answers.',
+        '"It highlights the clue": the paragraph that holds the answer lights up.',
+        '"See which skills to practice next": the grown-up table of results by skill, first try and with help.',
+        'End card: Story Spark, short reading adventures for kids that play in the browser.',
+      ],
+    },
   },
   {
     slug: 'dino-defenders',
@@ -763,6 +800,169 @@ export const APPS: AppProject[] = [
       { src: '/work/apps/dino-defenders/mobile-board.webp', width: 540, height: 1169, alt: 'Dino Defenders game board on a phone' },
       { src: '/work/apps/dino-defenders/mobile-question.webp', width: 540, height: 1169, alt: 'Dino Defenders question on a phone' },
     ],
+    video: {
+      src: '/work/apps/videos/dino-defenders.mp4',
+      poster: '/work/apps/videos/dino-defenders.webp',
+      seconds: 23,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Does your kid groan at times tables?" over 7 × 8 = ?',
+        '"Every right answer earns gems": a multiplication question with four answers.',
+        '"Gems build dinos that guard the eggs": the jungle board with dino defenders on the path.',
+        '"Stuck? The hint shows why": 5 × 3 drawn as five groups of three.',
+        '"Not into dinos? Unicorns or robots": the same game with the unicorn theme.',
+        'End card: Dino Defenders, times tables practice in the browser with no sign-up.',
+      ],
+    },
+  },
+  {
+    slug: 'kids-activities-helper',
+    name: 'Kids Activities Helper',
+    url: 'https://kids-activity-picker-sigma.vercel.app/',
+    platform: 'Browser app, phone and iPad first',
+    status: 'Live',
+    launched: '2026',
+    what: 'Kids pick the weekend plan from real places and events around Palm Beach Gardens.',
+    facts: [
+      '40 places with drive time and cost, filtered by free, rainy day or under 15 minutes.',
+      'Events read from town, library and venue calendars, with new ones every Monday.',
+      'Everything the kids pick lands in one family plan.',
+    ],
+    stack: 'HTML and JavaScript · Python calendar feeds on GitHub Actions',
+    video: {
+      src: '/work/apps/videos/kids-activities-helper.mp4',
+      poster: '/work/apps/videos/kids-activities-helper.webp',
+      seconds: 25,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Parents, stop googling this" over a search box.',
+        '"Let your kids plan it instead": the app asks what we are doing this weekend in Palm Beach Gardens.',
+        '"One tap and it\'s in the plan": DuBois Park Lagoon is stamped into the family plan.',
+        '"Filter by free, rainy day or under 15 min": the Places to go filters.',
+        '"New events every Monday": the weekend page again.',
+        'End card: Kids Activities Helper, Palm Beach Gardens and around, plays in the browser.',
+      ],
+    },
+  },
+  {
+    slug: 'ems-workout-app',
+    name: 'EMS Coach',
+    url: 'https://www.emscoach.app/',
+    requestAccess: 'the EMS Coach TestFlight beta for iPhone and iPad',
+    platform: 'iPhone and iPad (TestFlight), web app',
+    status: 'TestFlight beta',
+    launched: '2026',
+    what: 'A guided EMS workout for people who own an EMS suit and train without a trainer.',
+    facts: [
+      'Counts the 4-second squeeze and 4-second release out loud, with a timer bar.',
+      'A 3D body lights up the muscle pads working in each move.',
+      'Sessions stop at 20 minutes, and a safety check comes before the first one.',
+    ],
+    stack: 'HTML and JavaScript · three.js, ElevenLabs voice · Expo iPhone app',
+    icon: { src: '/work/apps/icons/ems-coach.webp', alt: 'EMS Coach app icon, a coach in a winner pose inside a timer ring' },
+    brand: {
+      mark: 'Guide: the coach in a winner pose (coral) inside a timer ring. Wordmark "EMS" in coral, "Coach" in ink, Nunito Black.',
+      colors: [
+        { name: 'Coral', hex: '#FF3B4E', use: 'Squeeze (4 seconds on), main buttons' },
+        { name: 'Mint', hex: '#33DCBC', use: 'Release (4 seconds off)' },
+        { name: 'Night plum', hex: '#0D0B14', use: 'Dark background, icon base' },
+        { name: 'Mist', hex: '#F4F3F8', use: 'Light background' },
+      ],
+    },
+    build: {
+      source: 'Private repository. Ask for access.',
+      layout: [
+        { path: 'index.html', what: 'The whole web app in one file (HTML, CSS and JavaScript). Installable, works offline.' },
+        { path: 'sw.js', what: 'Service worker that saves the app, 3D engine, fonts and voice lines on the device.' },
+        { path: 'voice.json, videos.json', what: 'Lists of the recorded voice lines and the optional studio clips.' },
+        { path: 'native/', what: 'Expo (SDK 58, React Native) app for iPhone and iPad. It opens the web app full screen and adds keep-awake, sound on silent mode and a rest-day reminder.' },
+        { path: 'brand/', what: 'Logo, app icons and brand guide.' },
+        { path: 'docs/PLAN.md', what: 'Product plan: session rules, screens, roadmap, safety and open questions.' },
+      ],
+      run: [
+        'Web app: python3 -m http.server 8000 in the repo root, then open http://localhost:8000',
+        'iPhone app: cd native && npm ci, then npx eas-cli build --platform ios (Expo EAS)',
+      ],
+      status: [
+        'Web app live at emscoach.app, static files on Vercel with no build step.',
+        'iPhone and iPad app in TestFlight, version 1.0.0.',
+      ],
+      license: 'All rights reserved, Marketing Bull, LLC. No open-source license.',
+    },
+    video: {
+      src: '/work/apps/videos/ems.mp4',
+      poster: '/work/apps/videos/ems.webp',
+      seconds: 22,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Got an EMS suit, but no trainer?" over a 3D figure doing a squat.',
+        '"It times every impulse": a countdown during a 4-second squeeze.',
+        '"The body lights up the pads that are working": chest, arms and legs glow.',
+        '"Always 20 minutes or less": the whole workout, every time.',
+        '"Safety first": check with your doctor before using EMS if you have a pacemaker or implanted device, are pregnant, or have epilepsy or seizures.',
+        'End card: EMS session player, guided EMS sessions for training on your own.',
+      ],
+    },
+  },
+  {
+    slug: 'calisthenics-app',
+    name: 'Calisthenics',
+    testflight: 'https://testflight.apple.com/join/A7u18gPB',
+    platform: 'iPhone (TestFlight), browser prototype',
+    status: 'TestFlight beta',
+    launched: '2026',
+    what: 'A free home workout coach that starts with three moves and no equipment, and grows as you add gear.',
+    facts: [
+      'Starts with squats, Superman back raises and knee push-ups. Pull-ups appear once you say you have a bar.',
+      'Pick your workout days and your level. Workouts and the streak save on the phone, with no account.',
+      'The browser prototype has a voice coach and a camera rep check. Both are coming to the iPhone app next.',
+    ],
+    stack: 'Expo and React Native, TypeScript, SQLite · prototype in JavaScript, MediaPipe Pose',
+    icon: { src: '/work/apps/icons/calisthenics.webp', alt: 'Calisthenics app icon, three stacked stones' },
+    brand: {
+      mark: 'Balance: three stacked stones. The app name is not final, so the mark carries no name or letter.',
+      colors: [
+        { name: 'Stone Coral', hex: '#FF7A59', use: 'Bottom stone, warm highlights' },
+        { name: 'Sun', hex: '#FFD066', use: 'Top stone, small accents' },
+        { name: 'Cream', hex: '#FFF8F0', use: 'App background, splash' },
+        { name: 'Action coral', hex: '#E8431F', use: 'Main buttons' },
+      ],
+    },
+    build: {
+      source: 'Private repository. Ask for access.',
+      layout: [
+        { path: 'app/', what: 'Expo (SDK 58) iPhone app: React Native, TypeScript, Expo Router, SQLite.' },
+        { path: 'content/', what: 'Every exercise and program as JSON with schemas. Moves are added or removed without code changes.' },
+        { path: 'prototype/', what: 'Web prototype in plain JavaScript and canvas: Learn the moves, the hands-free workout player and the Exercise Studio.' },
+        { path: 'tools/', what: 'Content checker and bundler, prototype build and tests.' },
+        { path: 'brand/', what: 'Balance logo, app icons and App Store screenshots.' },
+        { path: 'docs/PLAN.md', what: 'Build plan: scope by version, screens, exercise model, form check, voice, privacy and milestones.' },
+      ],
+      run: [
+        'Content and prototype: npm install && npm run build, then serve prototype/workout with python3 -m http.server 8000',
+        'iPhone app: cd app && npm ci && npm start (Expo dev server); npm run check runs the tests',
+        'Builds and updates run on Expo EAS from GitHub Actions.',
+      ],
+      status: [
+        'iPhone app in TestFlight: welcome questions, the Today screen, settings and saved workouts.',
+        'The hands-free player with the voice coach is the next milestone.',
+        'No account and no network calls. Everything stays on the phone.',
+      ],
+      license: 'All rights reserved, Marketing Bull, LLC. No open-source license.',
+    },
+    video: {
+      src: '/work/apps/videos/calisthenics.mp4',
+      poster: '/work/apps/videos/calisthenics.webp',
+      seconds: 22,
+      uploaded: '2026-12-11',
+      scenes: [
+        '"Want to work out at home, but no idea where to start?"',
+        '"It shows you the move first": the bottom of a squat, thighs level with the floor, chest up.',
+        '"Then hit start": today\'s home workout.',
+        '"So you can put the phone down": a pull-up with the spoken cue "Drive elbows down to your ribs."',
+        'End card: Learn the moves, a free guided home workout coach for squats, push-ups and pull-ups.',
+      ],
+    },
   },
 ];
 

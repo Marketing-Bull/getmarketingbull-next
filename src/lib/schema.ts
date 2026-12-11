@@ -154,3 +154,21 @@ export function portfolioSchema(sites: { name: string; url: string; what: string
     },
   };
 }
+
+/** VideoObject markup for the app demo videos on /websites. Only apps with a video are listed. */
+export function appVideoSchema(apps: { slug: string; name: string; what: string; video?: { src: string; poster: string; seconds: number; uploaded: string; scenes: string[] } }[]) {
+  return apps
+    .filter((a) => a.video)
+    .map((a) => ({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      '@id': `${COMPANY.website}/websites#${a.slug}-video`,
+      name: `${a.name} demo`,
+      description: `${a.what} ${a.video!.scenes.join(' ')}`,
+      thumbnailUrl: `${COMPANY.website}${a.video!.poster}`,
+      contentUrl: `${COMPANY.website}${a.video!.src}`,
+      uploadDate: a.video!.uploaded,
+      duration: `PT${a.video!.seconds}S`,
+      creator: { '@id': `${COMPANY.website}/#organization` },
+    }));
+}
