@@ -97,7 +97,7 @@ export const POSTS: BlogPost[] = [
       { type: "p", text: "Rule 4-7.20 lists what's exempt from filing. Three exemptions matter most to PI firms." },
       { type: "ul", items: [
         "Your website. Information on your own website is exempt from filing (Rule 4-7.20(g)). It still has to follow every rule above.",
-        "Plain text search ads. Since October 22, 2026, sponsored search results are exempt from filing if they carry no images, audio or video beyond what Rule 4-7.16 allows (Rule 4-7.20(i)). A plain text Google or Bing ad qualifies. Display, video and social ads still need filing unless another exemption fits.",
+        "Plain text search ads. Since October 22, 2026, sponsored search results are exempt from filing if they carry no images, audio or video beyond what Rule 4-7.16 allows (Rule 4-7.20(i)). The Bar says text-based search ads are exempt whatever their wording, while an image such as a car crash or your firm logo still has to be filed. Display, video and social ads still need filing unless another exemption fits.",
         "Bare bones ads. An ad with no illustrations and nothing beyond the content listed in Rule 4-7.16 is exempt (Rule 4-7.20(a)). That content includes your name, office locations, phone numbers, practice areas and years in practice.",
       ]},
       { type: "p", text: "A filed ad with a notice of compliance is binding on the Bar, unless it contains a misrepresentation the Bar couldn't see from the ad itself. For a campaign you'll run for months, the filing fee buys real protection." },
@@ -154,6 +154,7 @@ export const POSTS: BlogPost[] = [
       { type: "p", text: "This article is general information about the Florida lawyer advertising rules, not legal advice. Check the current rule text with The Florida Bar's Ethics and Advertising Department, or call its Ethics Hotline at 800-235-8619." },
       { type: "sources", links: [
         { label: "The Florida Bar, Rules Regulating The Florida Bar, Chapter 4, Rules 4-7.11 to 4-7.23 with comments (as amended through October 22, 2026)", url: "https://www.floridabar.org/rules/rrtfb/" },
+        { label: "The Florida Bar News, Supreme Court adopts new advertisement exemption for sponsored search engine results (November 5, 2026)", url: "https://www.floridabar.org/the-florida-bar-news/supreme-court-adopts-new-advertisement-exemption-for-sponsored-search-engine-results-effective-immediately/" },
         { label: "The Florida Bar, Advertising Regulation and Information", url: "https://www.floridabar.org/ethics/etad/" },
         { label: "The Florida Bar, Quick Reference Checklist for Lawyer Websites, Social Media and Video", url: "https://www.floridabar.org/ethics/etad/checklist-websites-sm-video-sharing/" },
       ]},
