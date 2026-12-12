@@ -609,7 +609,7 @@ export const ARCHIVE: ArchivedSite[] = [
 
 /**
  * Apps we have built, shown under "Apps we've built" on /websites. Facts come from each
- * repository's README and code as of 2026-10-24 (Kids Activities Helper, EMS Coach and
+ * repository's README and code as of 2026-10-24 (Weekend What, formerly Kids Activities Helper, EMS Coach and
  * Calisthenics as of 2026-12-11); native apps that
  * are not in a public store link to their source instead of a live URL.
  */
@@ -816,9 +816,9 @@ export const APPS: AppProject[] = [
     },
   },
   {
-    slug: 'kids-activities-helper',
-    name: 'Kids Activities Helper',
-    url: 'https://kids-activity-picker-sigma.vercel.app/',
+    slug: 'weekend-what',
+    name: 'Weekend What',
+    url: 'https://weekendwhat.vercel.app/',
     platform: 'Browser app, phone and iPad first',
     status: 'Live',
     launched: '2026',
@@ -830,8 +830,8 @@ export const APPS: AppProject[] = [
     ],
     stack: 'HTML and JavaScript · Python calendar feeds on GitHub Actions',
     video: {
-      src: '/work/apps/videos/kids-activities-helper.mp4',
-      poster: '/work/apps/videos/kids-activities-helper.webp',
+      src: '/work/apps/videos/weekend-what.mp4',
+      poster: '/work/apps/videos/weekend-what.webp',
       seconds: 25,
       uploaded: '2026-12-11',
       scenes: [
