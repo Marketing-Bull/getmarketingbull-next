@@ -55,13 +55,13 @@ export const COMPANY = {
  * A2P 10DLC (TCR) opt-in language. Both strings are registered with the carrier campaign
  * word for word — the checkbox label on every lead form and the confirmation text sent
  * after a submission with the box checked. Changing either means re-submitting the campaign.
- * The label gained "Message frequency varies." on Dec 11, 2026, before the Twilio submission;
- * the campaign's opt-in description must quote this exact text.
+ * The label gained "Message frequency varies." and the confirmation "Msg frequency varies." on
+ * Dec 11, 2026, before the Twilio submission; the campaign must quote both texts exactly.
  */
 export const SMS_CONSENT_LABEL =
   'By checking this box, I agree to receive SMS notifications and promotional messages from Marketing Bull, LLC. Message frequency varies. Message & data rates may apply. Reply STOP to unsubscribe, HELP for help.';
 export const SMS_OPT_IN_CONFIRMATION =
-  'You have successfully opted in to receive SMS notifications and promotional messages from Marketing Bull, LLC. Msg & data rates may apply. Reply STOP to unsubscribe, HELP for help.';
+  'You have successfully opted in to receive SMS notifications and promotional messages from Marketing Bull, LLC. Msg frequency varies. Msg & data rates may apply. Reply STOP to unsubscribe, HELP for help.';
 
 export type OfferSlug = 'website-in-14-days' | 'intake-gap-audit' | 'ai-content-engine' | 'lead-generation';
 
