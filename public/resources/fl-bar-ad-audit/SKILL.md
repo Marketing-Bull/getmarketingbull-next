@@ -21,7 +21,7 @@ Rules and fees change. Before auditing, fetch and skim these official pages for 
 Baseline this skill was built on (verified December 11, 2026 against Chapter 4 as amended through October 22, 2026): checklists revised Aug 21, 2023 (website page updated Jul 2026); filing fee **$250 timely / $750 late**; online filing via MyFloridaBar portal since Jul 2026.
 
 Rule amendments, newest first:
-- **4-7.20(i), effective October 22, 2026 (SC2025-1178).** Sponsored search engine results that include no images, audio or video other than the content Rule 4-7.16 allows are exempt from filing. A plain text Google or Bing search ad is no longer filed. The Bar's filing requirements page (last modified Jul 2026) did not list this exemption yet when this skill was checked, so cite the rule itself.
+- **4-7.20(i), effective October 22, 2026 (SC2025-1178).** Sponsored search engine results that include no images, audio or video other than the content Rule 4-7.16 allows are exempt from filing. A plain text Google or Bing search ad is no longer filed. The Bar explained it in The Florida Bar News on Nov 5, 2026: text-based sponsored search results are exempt regardless of wording, and an ad with an image such as a car crash or a firm logo still has to be filed. The Bar's filing requirements page (last modified Jul 2026) did not list this exemption yet when this skill was checked, so cite the rule and that article.
 - 4-7.19 and 4-7.20, effective Jul 14, 2025: fee adjustment authority and the legal aid exemption.
 - 4-7.15 comment, Oct 2024.
 - 4-7.12, 4-7.13, 4-7.14, 4-7.18 and 4-7.22, effective Aug 21, 2023: the "clear and conspicuous" standard.
@@ -35,7 +35,7 @@ If anything newer appears, note it at the top of the report and apply it.
 | Firm's own website, pop-ups on it | **No** (4-7.20(g)) | Must still meet ALL substantive rules 4-7.12–4-7.17, 4-7.21 |
 | Firm's own organic social pages / video channels | No | Same substantive rules |
 | Sponsored / boosted / promoted posts | **Yes** | |
-| Sponsored search results (Google or Bing text ads) | **No** (4-7.20(i), effective Oct 22, 2026) | Only if the ad has no images, audio or video beyond 4-7.16 content. Image, video or call-out assets that go beyond 4-7.16 mean it has to be filed. Substantive rules still apply |
+| Sponsored search results (Google or Bing text ads) | **No** (4-7.20(i), effective Oct 22, 2026) | Text is exempt whatever it says, including every headline variation, callouts and sitelinks. Only images, audio or video beyond 4-7.16 content trigger filing, such as a car crash image or the firm logo. Substantive rules still apply |
 | Print, billboard, TV, radio, banner/display ads, Performance Max and other image or video ads | **Yes**, 20+ days before first use | Unless content is ONLY 4-7.16 "safe harbor/tombstone" info |
 | Direct mail / direct email (unsolicited) | **Always yes**, 20+ days before use | Plus 4-7.18(b) requirements — no tombstone exemption |
 | Letterhead, business cards | No | Unless used in direct mail or reproduced in an ad |
@@ -201,6 +201,7 @@ Quote the offending text exactly. Give a drop-in rewrite, not just "remove."
 
 ## Sources
 - Rules Regulating The Florida Bar, current Chapter 4: https://www.floridabar.org/rules/rrtfb/
+- Florida Bar News on Rule 4-7.20(i) (Nov 5, 2026): https://www.floridabar.org/the-florida-bar-news/supreme-court-adopts-new-advertisement-exemption-for-sponsored-search-engine-results-effective-immediately/
 - Website/social checklist: https://www.floridabar.org/ethics/etad/checklist-websites-sm-video-sharing/
 - Print/TV/radio/sponsored checklist: https://www.floridabar.org/ethics/etad/quick-reference-checklist-print-internet-sponsored-social-media-not-targeted-tv-radio-ads/
 - Filing requirements & exemptions: https://www.floridabar.org/ethics/etad/advertising-filing-requirements/
